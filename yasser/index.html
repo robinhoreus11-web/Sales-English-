@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#3b1f2b">
+<meta name="description" content="Perfume Sales English – تطوير Mr. Moataz Elkady">
+<title>Perfume Sales English – إنجليزي مبيعات العطور</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a refined perfume-boutique coach: warm, elegant, confident; Arabic guidance with English practice
+   IDEA: the boutique counter: a tester strip, a bottle, smoke of bakhoor, and a note pyramid (top, heart, base)
+   PICTURE: a large perfume bottle with saffron-gold cap beside a bakhoor burner and drifting smoke, on deep plum
+   COLOUR and TYPE: oud plum #3b1f2b dominant, ivory #f8f4ee ground, saffron gold #d9a441 accent, rose #c25b6e support; Reem Kufi titles, IBM Plex Sans Arabic text
+   LAYOUT: phone column up to 600px, bottom tab bar, advisor wizard, phrase cards, role-play sheet, 60-second challenge */
+:root{color-scheme:light;--plum:#3b1f2b;--plum2:#2a1520;--sand:#f8f4ee;--card:#fff;--ink:#22161b;--mute:#6d5f64;--line:#e9e0d6;--gold:#d9a441;--gold2:#a9761a;--rose:#c25b6e;--mint:#12a46b;--red:#d9434b;--soft:#f4ece6}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--sand);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic",system-ui,Tahoma,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.en{direction:ltr;unicode-bidi:isolate}
+.kufi{font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif}
+.app{max-width:600px;margin:0 auto;min-height:100vh;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+header.top{background:var(--plum);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 18px 8px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px}
+.mark{width:40px;height:40px;border-radius:12px;background:var(--gold);display:grid;place-items:center;flex:none}
+.mark svg{width:24px;height:24px}
+.brand b{display:block;font-size:16.5px;font-weight:700;line-height:1.15}
+.brand small{display:block;font-size:11px;opacity:.8;line-height:1.3;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border-radius:99px;padding:5px 12px;font-weight:700;font-size:14px;white-space:nowrap}
+.pill svg{width:16px;height:16px}
+.view{display:none}.view.on{display:block;animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes rise{0%{opacity:0;transform:translateY(10px)}30%{opacity:.7}100%{opacity:0;transform:translateY(-40px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.hero{background:var(--plum);color:#fff;padding:6px 18px 44px;border-radius:0 0 28px 28px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;overflow:hidden}
+.hero h1{font-size:clamp(25px,6.6vw,32px);line-height:1.2;margin:6px 0 6px;font-weight:700;text-wrap:balance}
+.hero p{margin:0 0 12px;opacity:.85;font-size:15px}
+.hero svg.art{width:clamp(118px,32vw,160px);height:auto}
+.smoke{animation:rise 4s ease-in-out infinite}.smoke.s2{animation-delay:1.3s}.smoke.s3{animation-delay:2.6s}
+.sec{padding:16px 18px}
+.h2{font-size:19px;font-weight:700;margin:0 0 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.h2 small{font-size:13px;color:var(--mute);font-weight:500}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 1px 0 rgba(34,22,27,.04),0 8px 24px -18px rgba(34,22,27,.45)}
+.btn{appearance:none;border:1px solid transparent;border-radius:14px;min-height:48px;padding:10px 16px;font:inherit;font-weight:700;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;background:var(--soft);color:var(--plum);transition:transform .1s}
+.btn:active{transform:scale(.97)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.plum{background:var(--plum);color:#fff}
+.btn.gold{background:var(--gold);color:#2a1a00}
+.btn.line{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn.wide{flex:1 1 0}
+:is(.btn,.chip,.tab,.mod,.rp,.opt,input,textarea,select,.ic,.pl,.prod):focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.between{justify-content:space-between}
+.mute{color:var(--mute)}
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:-30px;position:relative;z-index:1;padding:0 18px}
+.pl{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 8px;text-align:center;box-shadow:0 10px 24px -16px rgba(0,0,0,.45);cursor:pointer;font:inherit;color:var(--ink)}
+.pl b{display:block;font-size:21px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.pl span{font-size:12px;color:var(--mute)}
+.pl .bar{height:5px;border-radius:5px;background:var(--line);margin-top:8px;overflow:hidden}.pl .bar i{display:block;height:100%;background:var(--gold)}
+.pl.done .bar i{background:var(--mint)}
+.feature{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.ft{border:0;border-radius:20px;padding:16px;font:inherit;color:#fff;cursor:pointer;text-align:start;min-height:118px;display:flex;flex-direction:column;gap:4px}
+.ft b{font-size:17px;font-weight:700}.ft span{font-size:13px;opacity:.9}
+.ft svg{width:28px;height:28px;margin-bottom:4px}
+.mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mod{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;text-align:start;font:inherit;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:4px;min-height:128px}
+.mod .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;border:0}
+.mod .ic svg{width:22px;height:22px}
+.mod b{font-size:15.5px;font-weight:700;line-height:1.3;margin-top:4px}
+.mod span{font-size:12.5px;color:var(--mute)}
+.mod .bar{margin-top:auto;height:5px;border-radius:5px;background:var(--line);overflow:hidden}.mod .bar i{display:block;height:100%;background:var(--mint)}
+.ph{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px}
+.ph .e{font-size:18px;font-weight:600;line-height:1.45}
+.ph .a{font-size:15px;margin-top:4px}
+.ph .t{color:var(--gold2);font-size:14px;margin-top:2px}
+.ph .acts{display:flex;gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap}
+.ic{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--plum);display:grid;place-items:center;cursor:pointer;flex:none;font:inherit}
+.ic svg{width:21px;height:21px}
+.ic.mic{background:var(--plum);color:#fff;border-color:var(--plum)}
+.ic.mic.on,.btn.mic.on{background:var(--red);border-color:var(--red);color:#fff;animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(217,67,75,.45)}100%{box-shadow:0 0 0 14px rgba(217,67,75,0)}}
+.badge{margin-inline-start:auto;font-size:13px;font-weight:700;border-radius:10px;padding:3px 10px;background:var(--soft);color:var(--mute);font-variant-numeric:tabular-nums}
+.badge.g{background:#dff5ea;color:#0b7a4e}.badge.y{background:#fff0d9;color:#a85b00}.badge.r{background:#fde4e5;color:#a9232b}
+.heard{margin-top:10px;border-radius:12px;background:var(--soft);padding:10px 12px;display:none;font-size:15px}
+.heard.on{display:block;animation:in .25s}
+.heard .lbl{font-size:12px;color:var(--mute)}
+.w{display:inline-block;padding:0 3px;border-radius:5px;margin:1px}
+.w.ok{color:#0b7a4e}.w.no{background:var(--red);color:#fff}
+textarea.say{direction:ltr;width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:50px;resize:none;margin-top:8px;background:#fff;color:var(--ink)}
+.sheet{position:fixed;inset:0;z-index:20;background:var(--sand);display:none;flex-direction:column}
+.sheet.on{display:flex;animation:in .3s}
+.sh{background:var(--plum);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 14px}
+.shtop{display:flex;align-items:center;gap:12px;max-width:600px;margin:0 auto}
+.backb{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+.backb svg{width:22px;height:22px}
+.shtop b{font-size:19px;font-weight:700;display:block;line-height:1.25}
+.shtop small{opacity:.8;font-size:13px}
+.sbody{flex:1;overflow-y:auto;padding:14px 16px calc(24px + env(safe-area-inset-bottom))}
+.sbody>div{max-width:600px;margin:0 auto}
+.rps{display:grid;gap:10px}
+.rp{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;cursor:pointer;font:inherit;color:var(--ink);text-align:start;width:100%}
+.rp .ic2{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff;flex:none}
+.rp .ic2 svg{width:24px;height:24px}
+.rp b{display:block;font-weight:700}.rp span{font-size:13px;color:var(--mute)}
+.rp .sc{margin-inline-start:auto;font-weight:700;font-size:14px;color:var(--mint);white-space:nowrap}
+.chat{display:flex;flex-direction:column;gap:10px}
+.bub{max-width:88%;padding:12px 14px;border-radius:18px;font-size:16px}
+.bub.them{align-self:flex-start;background:#fff;border:1px solid var(--line);border-start-start-radius:6px}
+.bub.me{align-self:flex-end;background:var(--plum);color:#fff;border-start-end-radius:6px}
+.bub .tr{font-size:13.5px;color:var(--mute);margin-top:3px}
+.bub.me .tr{color:rgba(255,255,255,.78)}
+.task{background:#fff8ea;border:1px dashed var(--gold);border-radius:16px;padding:12px 14px}
+.task .h{font-size:13px;color:var(--gold2);font-weight:700}
+.task .goal{font-size:15.5px;margin:2px 0 8px}
+.task .ans{font-size:17px;font-weight:600;margin:4px 0 8px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none;flex-wrap:wrap}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;padding:7px 15px;font:inherit;font-size:14.5px;font-weight:600;min-height:42px;cursor:pointer}
+.chip.on{background:var(--plum);border-color:var(--plum);color:#fff}
+.seg{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:none;font:inherit;font-weight:700;font-size:14.5px;padding:9px;border-radius:10px;color:var(--mute);cursor:pointer;min-height:42px}
+.seg button.on{background:var(--plum);color:#fff}
+/* advisor */
+.step{margin-bottom:14px}.step .q{font-weight:700;margin-bottom:8px}
+.pyr{display:grid;gap:6px;margin:10px 0}
+.pyr div{border-radius:12px;padding:8px 12px;font-size:14.5px}
+.pyr .t1{background:#fff4dc}.pyr .t2{background:#f8e3e7}.pyr .t3{background:#efe4dc}
+.pyr b{font-size:12px;color:var(--mute);display:block}
+.prod{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:10px;cursor:pointer;width:100%;font:inherit;color:var(--ink);text-align:start}
+.bottle{width:46px;height:58px;flex:none}
+.prod b{display:block;font-size:16px}.prod span{font-size:13px;color:var(--mute)}
+.tagx{display:inline-block;font-size:11.5px;font-weight:700;background:var(--soft);color:var(--plum);border-radius:8px;padding:1px 8px;margin-inline-end:4px}
+/* flash */
+.flip{perspective:1100px;cursor:pointer}
+.fc{position:relative;min-height:220px;transition:transform .55s;transform-style:preserve-3d}
+.flip.open .fc{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+.front{background:var(--plum);color:#fff}
+.front .en{font-size:30px;font-weight:700}
+.bk{background:#fff;border:1px solid var(--line);transform:rotateY(180deg)}
+.bk .ar{font-size:25px;font-weight:700}
+.bk .en{color:var(--mute);margin-top:10px;font-size:16px}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:12px}.dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.25)}.dots i.f{background:var(--gold)}
+.qbar{height:10px;background:var(--line);border-radius:10px;overflow:hidden;flex:1}.qbar i{display:block;height:100%;background:var(--mint);transition:width .3s}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{border:1px solid var(--line);background:#fff;border-radius:14px;min-height:54px;font:inherit;font-size:16.5px;font-weight:600;color:var(--ink);cursor:pointer;padding:10px 14px;text-align:start}
+.opt.ok{background:#dff5ea;border-color:var(--mint)}.opt.no{background:#fde4e5;border-color:var(--red)}
+.timer{font-size:44px;font-weight:700;color:var(--plum);font-variant-numeric:tabular-nums;line-height:1}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px}
+.stat b{display:block;font-size:26px;font-weight:700;line-height:1.15;color:var(--plum);font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--mute)}
+.days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;align-items:end;height:90px;margin-top:6px}
+.days div{background:var(--plum);border-radius:5px 5px 2px 2px}.days div.z{background:var(--line)}
+label.f{display:block;font-size:14px;font-weight:600;margin:12px 0 6px}
+input[type=text],select{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--plum)}
+nav{position:fixed;bottom:0;inset-inline:0;background:#fff;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:5}
+nav .in{max-width:600px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.tab{background:none;border:0;font:inherit;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:1px;font-size:12px;font-weight:600;padding:6px 0;min-height:56px;cursor:pointer;border-radius:14px}
+.tab svg{width:24px;height:24px}
+.tab.on{color:var(--plum);background:var(--soft)}
+.modal{position:fixed;inset:0;z-index:40;background:rgba(30,12,20,.5);display:none;align-items:flex-end;justify-content:center}
+.modal.on{display:flex}
+.modal .pane{width:100%;max-width:600px;max-height:90vh;overflow-y:auto;background:#fff;border-radius:24px 24px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));animation:in .3s}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14.5px;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+.credit{text-align:center;font-size:12.5px;color:var(--mute);margin:14px 0 4px}
+.credit b{color:var(--plum)}
+.steps{margin:0;padding-inline-start:20px}.steps li{margin:6px 0}
+@media(max-width:370px){.mods,.feature{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="spk" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+ <symbol id="slow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></g></symbol>
+ <symbol id="mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></g></symbol>
+ <symbol id="chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+ <symbol id="btl" viewBox="0 0 46 58"><rect x="16" y="2" width="14" height="10" rx="3" fill="#d9a441"/><rect x="19" y="11" width="8" height="6" fill="#a9761a"/><rect x="5" y="17" width="36" height="39" rx="9" fill="currentColor"/><rect x="11" y="24" width="7" height="24" rx="3.5" fill="#fff" opacity=".25"/><rect x="14" y="33" width="18" height="10" rx="2" fill="#fff" opacity=".85"/></symbol>
+</svg>
+<div class="app">
+  <header class="top">
+    <div class="brand"><div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#2a1a00" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M10 6v2M14 6v2"/><rect x="5" y="8" width="14" height="14" rx="4"/></svg></div><div><b class="en">Perfume Sales English</b><small>إنجليزي مبيعات العطور · تطوير <span class="en">Mr. Moataz Elkady</span></small></div></div>
+    <div class="pill"><svg viewBox="0 0 24 24" fill="#e8b85a"><path d="M12 2s5 4.5 5 10a5 5 0 0 1-10 0c0-2.2 1-3.9 2-5 0 2 1 3 2 3 0-3 1-6 1-8z"/></svg><span id="streak">0</span> يوم</div>
+  </header>
+
+  <section class="view" id="v-home">
+    <div class="hero">
+      <div><h1 class="kufi" id="hello">مساء الخير يا ياسر</h1><p>كل اللي محتاجه بالإنجليزي على كاونتر العطور: الاستقبال، وصف النوتات، التجربة، الهدايا، العروض، وقفل البيعة.</p></div>
+      <svg class="art" viewBox="0 0 160 200" role="img" aria-label="زجاجة عطر ومبخرة">
+        <g fill="none" stroke="#e8c98a" stroke-width="3" stroke-linecap="round" opacity=".8"><path class="smoke" d="M128 120c-8-10 8-18 0-28s8-18 0-28"/><path class="smoke s2" d="M138 118c-6-8 6-14 0-22s6-14 0-22"/><path class="smoke s3" d="M120 122c-6-8 6-14 0-22"/></g>
+        <path d="M108 150h44l-6 22h-32z" fill="#a9761a"/><rect x="104" y="140" width="52" height="12" rx="6" fill="#d9a441"/><rect x="118" y="172" width="24" height="10" rx="3" fill="#7a5414"/>
+        <rect x="34" y="16" width="34" height="22" rx="6" fill="#d9a441"/><rect x="42" y="36" width="18" height="12" fill="#a9761a"/>
+        <rect x="8" y="46" width="86" height="140" rx="22" fill="#c25b6e"/><rect x="8" y="46" width="86" height="140" rx="22" fill="url(#gl)"/>
+        <defs><linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+        <rect x="22" y="104" width="58" height="34" rx="6" fill="#f8f4ee"/><text x="51" y="126" text-anchor="middle" font-family="Reem Kufi,sans-serif" font-size="15" font-weight="700" fill="#3b1f2b">OUD</text>
+        <rect x="20" y="58" width="12" height="70" rx="6" fill="#fff" opacity=".3"/>
+      </svg>
+    </div>
+    <div class="plan" id="plan"></div>
+    <div class="sec">
+      <div class="feature">
+        <button class="ft" style="background:#c25b6e" data-go="advisor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><b>مستشار العطور</b><span>اختار للعميل عطره وقول الوصف بالإنجليزي</span></button>
+        <button class="ft" style="background:#a9761a" id="goSprint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg><b>تحدي 60 ثانية</b><span>أسرع ترجمة لجمل الكاونتر</span></button>
+      </div>
+      <div class="card">
+        <div class="row between" style="margin-bottom:6px"><span class="mute" style="font-size:13px;font-weight:700">جملة اليوم</span><span class="mute" style="font-size:13px" id="dCat"></span></div>
+        <div class="en" style="font-size:19px;font-weight:600" id="dEn"></div>
+        <div style="margin-top:4px" id="dAr"></div>
+        <div style="color:var(--gold2);font-size:14px" id="dTr"></div>
+        <div class="row" style="margin-top:12px"><button class="btn" id="dSay"><svg><use href="#spk"/></svg>اسمع</button><button class="btn plum wide" id="dGo">تدرّب عليها</button></div>
+      </div>
+      <div class="h2">دروس الكاونتر <small id="modNote"></small></div>
+      <div class="mods" id="mods"></div>
+      <div class="card" style="margin-top:14px;display:flex;gap:12px;align-items:center"><div style="flex:1"><b>تدريب حر بالمايك</b><div class="mute" style="font-size:14px">قول أي جملة والبرنامج يكتب اللي سمعه</div></div><button class="btn plum" id="goFree"><svg><use href="#mic"/></svg>ابدأ</button></div>
+      <p class="credit">برنامج احترافي من تطوير <b class="en">Mr. Moataz Elkady</b> · الإصدار 1.0<br><span style="font-size:11.5px">تطبيق تدريبي مستقل، غير تابع رسميًا لأي شركة عطور. الأسعار والعروض تتأكد من الفرع.</span></p>
+    </div>
+  </section>
+
+  <section class="view" id="v-advisor">
+    <div class="sec">
+      <div class="seg"><button class="on" data-a="find">اختار للعميل</button><button data-a="cat">كتالوج العطور</button></div>
+      <div id="advBody"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-talk">
+    <div class="sec">
+      <div class="h2">مواقف مع العملاء <small>محادثة صوتية</small></div>
+      <p class="mute" style="margin:-4px 0 12px;font-size:14.5px">العميل بيتكلم بصوته، وانت ترد من مايك التليفون. البرنامج يقيّم ردك ويوريك الكلام الصح.</p>
+      <div class="rps" id="rps"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-words">
+    <div class="sec">
+      <div class="h2">مصطلحات العطور <small id="wNote"></small></div>
+      <div class="seg" id="wMode"><button class="on" data-m="cards">بطاقات</button><button data-m="quiz">اختبار</button><button data-m="list">قاموس</button></div>
+      <div id="wBody"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-me">
+    <div class="sec">
+      <div class="h2">تقدّمي</div>
+      <div class="stats" id="stats"></div>
+      <div class="card" style="margin-top:12px"><div class="h2" style="font-size:16px;margin-bottom:4px">نشاط آخر 14 يوم</div><div class="days" id="days"></div></div>
+      <div class="card"><div class="h2" style="font-size:16px">جمل محتاجة مراجعة</div><div id="weak"></div></div>
+      <div class="card">
+        <div class="h2" style="font-size:16px;margin-bottom:0">الإعدادات</div>
+        <label class="f" for="sName">اسمك</label><input type="text" id="sName" maxlength="30">
+        <label class="f" for="sRate">سرعة الصوت <span class="mute" id="rateV"></span></label><input type="range" id="sRate" min="0.6" max="1.1" step="0.05">
+        <label class="f" for="sVoice">الصوت الإنجليزي</label><select id="sVoice"></select>
+        <label class="f">مصدر الصوت</label><div class="row"><button class="chip" id="eAuto">صوت التليفون</button><button class="chip" id="eNet">صوت أونلاين</button></div>
+        <label class="f">النطق بالحروف العربية</label><div class="row"><button class="chip" id="sTr"></button></div>
+        <div class="row" style="margin-top:14px"><button class="btn line wide" id="ttsTest"><svg><use href="#spk"/></svg>اختبر الصوت</button><button class="btn line wide" id="micTest"><svg><use href="#mic"/></svg>اختبر المايك</button></div>
+        <button class="btn line" id="reset" style="width:100%;margin-top:10px">مسح التقدّم</button>
+      </div>
+      <p class="credit">Perfume Sales English · الإصدار 1.0<br>تطوير <b class="en">Mr. Moataz Elkady</b> · التقدم محفوظ على هذا التليفون</p>
+    </div>
+  </section>
+</div>
+
+<nav><div class="in">
+  <button class="tab" data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg>الرئيسية</button>
+  <button class="tab" data-go="advisor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="4" rx="1"/><rect x="5" y="8" width="14" height="14" rx="4"/></svg>المستشار</button>
+  <button class="tab" data-go="talk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg>مواقف</button>
+  <button class="tab" data-go="words"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="14" height="16" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v14"/></svg>مصطلحات</button>
+  <button class="tab" data-go="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>تقدّمي</button>
+</div></nav>
+
+<div class="sheet" id="sheet">
+  <div class="sh"><div class="shtop"><button class="backb" id="shBack" aria-label="رجوع"><svg><use href="#chev"/></svg></button><div style="flex:1"><b id="shT"></b><small id="shS"></small></div></div></div>
+  <div class="sbody"><div id="sb"></div></div>
+</div>
+<div class="modal" id="modal"><div class="pane" id="pane"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+/* ================= DATA ================= */
+const IC={hello:'<path d="M7 11V6.5a1.5 1.5 0 0 1 3 0V11M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V5.5a1.5 1.5 0 0 1 3 0V12M16 9.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-2.7L3 14a1.5 1.5 0 0 1 2.6-1.5L7 14"/>',ask:'<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>',notes:'<path d="M12 2 3 20h18z"/><path d="M7.5 12h9M5.5 16h13"/>',strip:'<path d="M14 3h4v14a2 2 0 0 1-4 0zM6 21c0-4 4-4 4-8"/>',smoke:'<path d="M8 21h8M9 17h6l-1 4h-4zM12 14c-2-2 2-4 0-6s2-4 0-6"/>',gift:'<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/>',tag:'<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8zM7.5 7.5h.01"/>',shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',bag:'<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/>'};
+const MOD=[
+{k:"welcome",t:"استقبال العميل",d:"ترحيب وفتح الكلام",ic:"hello",c:"#3b1f2b",p:[
+["Good evening, welcome to Al Majed for Oud.","مساء الخير، أهلًا بيك في الماجد للعود.","جود إيفنِنج، ويلكَم تو الماجد فور عود"],
+["How can I help you today?","أقدر أساعدك في إيه النهارده؟","هاو كان آي هِلب يو توداي؟"],
+["Are you looking for a perfume for yourself or as a gift?","بتدور على عطر ليك ولا هدية؟","آر يو لوكِنج فور أ بيرفيوم فور يورسِلف أور آز أ جِفت؟"],
+["Please take your time and look around.","خد راحتك واتفرّج.","بليز تيك يور تايم آند لوك أراوند"],
+["Would you like to try our new collection?","تحب تجرب مجموعتنا الجديدة؟","وُد يو لايك تو تراي آور نيو كولِكشن؟"],
+["My name is Yasser. I'm here if you need anything.","اسمي ياسر، أنا موجود لو احتجت أي حاجة.","ماي نيم إز ياسر. آيم هير إف يو نيد إنيثِنج"],
+["Can I offer you some Arabic coffee?","تحب أقدّملك قهوة عربي؟","كان آي أوفَر يو سام أرابِك كوفي؟"],
+["Thank you for visiting us. Have a lovely day.","شكرًا لزيارتك. يومك سعيد.","ثانك يو فور فيزِتِنج أس. هاف أ لافلي داي"]]},
+{k:"needs",t:"معرفة ذوق العميل",d:"أسئلة ذكية قبل الترشيح",ic:"ask",c:"#c25b6e",p:[
+["What kind of scents do you usually like?","بتحب أنهي نوع روايح عادةً؟","وات كايند أوف سِنتس دو يو يوجوالي لايك؟"],
+["Do you prefer fresh, sweet or woody perfumes?","تفضّل العطور المنعشة ولا الحلوة ولا الخشبية؟","دو يو بريفير فرِش، سويت أور وودي بيرفيومز؟"],
+["Is it for daily use or for special occasions?","للاستخدام اليومي ولا للمناسبات؟","إز إت فور ديلي يوز أور فور سبِشل أوكيجنز؟"],
+["Which perfume are you wearing now?","إنت حاطط أنهي عطر دلوقتي؟","وِتش بيرفيوم آر يو ويرِنج ناو؟"],
+["Do you like oud, or something lighter?","بتحب العود ولا حاجة أخف؟","دو يو لايك عود، أور سامثِنج لايتَر؟"],
+["What is your budget?","ميزانيتك قد إيه؟","وات إز يور باجِت؟"],
+["Is the gift for a man or a woman?","الهدية لراجل ولا لست؟","إز ذَ جِفت فور أ مان أور أ وومان؟"],
+["Let me find the perfect scent for you.","خليني ألاقيلك الريحة المثالية.","لِت مي فايند ذَ بيرفِكت سِنت فور يو"]]},
+{k:"notes",t:"وصف العطر والنوتات",d:"مقدمة، قلب، قاعدة، ثبات",ic:"notes",c:"#a9761a",p:[
+["This perfume opens with fresh bergamot.","العطر ده بيبدأ ببرغموت منعش.","ذِس بيرفيوم أوبِنز ويذ فرِش بيرجاموت"],
+["The heart has rose and saffron.","قلب العطر فيه ورد وزعفران.","ذَ هارت هاز روز آند سافرون"],
+["The base is warm amber, sandalwood and musk.","القاعدة عنبر دافي وصندل ومسك.","ذَ بيس إز وورم أمبَر، ساندَلوود آند مَسك"],
+["It's a woody, oriental fragrance.","ده عطر خشبي شرقي.","إتس أ وودي، أورييِنتال فريجرانس"],
+["It's unisex, so it suits men and women.","ده للجنسين، يناسب الرجالة والستات.","إتس يونيسِكس، سو إت سوتس مِن آند وِمِن"],
+["It lasts for many hours on the skin.","بيثبت ساعات طويلة على الجلد.","إت لاستس فور ميني آورز أون ذَ سكِن"],
+["This one is light and fresh, perfect for summer.","ده خفيف ومنعش، مثالي للصيف.","ذِس وان إز لايت آند فرِش، بيرفِكت فور سامَر"],
+["This one is strong and elegant for the evening.","ده قوي وأنيق للسهرة.","ذِس وان إز سترونج آند إليجَنت فور ذِ إيفنِنج"]]},
+{k:"try",t:"تجربة العطر",d:"ورقة التجربة والجلد",ic:"strip",c:"#7d4e6a",p:[
+["Let me spray it on a tester strip for you.","خليني أرشّه لك على ورقة تجربة.","لِت مي سبراي إت أون أ تِستَر ستريب فور يو"],
+["Would you like to try it on your skin?","تحب تجربه على جلدك؟","وُد يو لايك تو تراي إت أون يور سكِن؟"],
+["Wait a few minutes. The scent will change on your skin.","استنى كام دقيقة، الريحة هتتغير على جلدك.","ويت أ فيو مِنِتس. ذَ سِنت ويل تشينج أون يور سكِن"],
+["Smell the coffee beans to refresh your nose.","شم حبوب القهوة عشان تريّح أنفك.","سمِل ذَ كوفي بينز تو ريفرِش يور نوز"],
+["Spray it on your wrists and neck.","رشه على معصمك ورقبتك.","سبراي إت أون يور ريستس آند نِك"],
+["Don't rub your wrists together.","ما تفركش معصميك في بعض.","دونت راب يور ريستس توجيذَر"],
+["How do you like it?","إيه رأيك فيه؟","هاو دو يو لايك إت؟"],
+["Let's try one more and compare.","خلينا نجرب واحد كمان ونقارن.","لِتس تراي وان مور آند كومبير"]]},
+{k:"oud",t:"العود والبخور والمسك",d:"طريقة الاستخدام والنصيحة",ic:"smoke",c:"#5a3825",p:[
+["This is our premium oud for bakhoor.","ده عودنا الفاخر للبخور.","ذِس إز آور بريميَم عود فور بَخور"],
+["Put one small piece on hot charcoal.","حط حتة صغيرة على فحم سخن.","بوت وان سمول بيس أون هوت تشاركول"],
+["Bakhoor is perfect for welcoming guests.","البخور مثالي لاستقبال الضيوف.","بَخور إز بيرفِكت فور ويلكَمِنج جِستس"],
+["Use an electric burner if you don't have charcoal.","استخدم مبخرة كهربا لو مفيش فحم.","يوز آن إلِكتريك بيرنَر إف يو دونت هاف تشاركول"],
+["This perfume oil is very concentrated.","دهن العطر ده مركّز جدًا.","ذِس بيرفيوم أويل إز فيري كونسِنتريتِد"],
+["One drop is enough.","نقطة واحدة كفاية.","وان دروب إز إنَف"],
+["White musk is soft and clean.","المسك الأبيض ناعم ونظيف.","وايت مَسك إز سوفت آند كلين"],
+["Layer the musk with your perfume for a longer scent.","حط المسك مع عطرك عشان الريحة تدوم أكتر.","لِيَر ذَ مَسك ويذ يور بيرفيوم فور أ لونجَر سِنت"]]},
+{k:"gift",t:"الهدايا والتغليف",d:"أطقم، كروت، عينات",ic:"gift",c:"#b5455c",p:[
+["This gift set is very popular.","طقم الهدايا ده عليه طلب كبير.","ذِس جِفت سِت إز فيري بوبيولَر"],
+["Would you like me to gift-wrap it?","تحب أغلّفه هدية؟","وُد يو لايك مي تو جِفت راب إت؟"],
+["Shall I add a gift card with your message?","أضيف كارت هدية برسالتك؟","شال آي آد أ جِفت كارد ويذ يور مِسِدج؟"],
+["This set has a perfume, a body spray and bakhoor.","الطقم فيه عطر وبخاخ جسم وبخور.","ذِس سِت هاز أ بيرفيوم، أ بادي سبراي آند بَخور"],
+["It's a perfect gift for Eid.","هدية مثالية للعيد.","إتس أ بيرفِكت جِفت فور عيد"],
+["Your wife will love this one.","مراتك هتحب ده.","يور وايف ويل لاف ذِس وان"],
+["Here is a small sample as a gift from us.","دي عينة صغيرة هدية مننا.","هير إز أ سمول سامبِل آز أ جِفت فروم أس"],
+["We can wrap it beautifully for you.","نقدر نغلّفهولك بشكل شيك.","وي كان راب إت بيوتيفُلي فور يو"]]},
+{k:"offer",t:"العروض والأسعار والدفع",d:"خصومات، تقسيط، مواسم",ic:"tag",c:"#d08a1c",p:[
+["We have a special offer on this collection today.","عندنا عرض خاص على المجموعة دي النهارده.","وي هاف أ سبِشل أوفَر أون ذِس كولِكشن توداي"],
+["Buy two perfumes and get a discount.","اشتري عطرين وخد خصم.","باي تو بيرفيومز آند جِت أ دِسكاونت"],
+["The offer is valid until the end of the week.","العرض ساري لحد آخر الأسبوع.","ذِ أوفَر إز فاليد أنتِل ذِ إند أوف ذَ ويك"],
+["Let me check today's price for you.","خليني أشوفلك سعر النهارده.","لِت مي تشِك توديز برايس فور يو"],
+["Would you like to pay by cash or card?","تحب تدفع كاش ولا بالكارت؟","وُد يو لايك تو باي باي كاش أور كارد؟"],
+["You can also pay in installments.","تقدر كمان تدفع بالتقسيط.","يو كان أولسو باي إن إنستولمِنتس"],
+["Our Ramadan collection is coming soon.","مجموعة رمضان جاية قريب.","آور رمضان كولِكشن إز كامِنج سون"],
+["Would you like to join our loyalty program?","تحب تشترك في برنامج الولاء؟","وُد يو لايك تو جوين آور لويالتي بروجرام؟"]]},
+{k:"object",t:"الاعتراضات والشكاوى",d:"غالي، استبدال، مرتجع",ic:"shield",c:"#6b4fa0",p:[
+["I understand. Let me show you something within your budget.","فاهمك، خليني أوريك حاجة في حدود ميزانيتك.","آي أندَرستاند. لِت مي شو يو سامثِنج ويذِن يور باجِت"],
+["This size is more economical.","المقاس ده أوفر.","ذِس سايز إز مور إيكونومِكال"],
+["The quality is worth the price.","الجودة تستاهل السعر.","ذَ كواليتي إز ويرث ذَ برايس"],
+["Take a sample and come back if you like it.","خد عينة وارجع لو عجبتك.","تيك أ سامبِل آند كام باك إف يو لايك إت"],
+["I'm sorry about that. Do you have the receipt?","آسف على كده. معاك الفاتورة؟","آيم سوري أباوت ذات. دو يو هاف ذَ ريسيت؟"],
+["We can exchange it for another perfume.","نقدر نبدّله بعطر تاني.","وي كان إكستشينج إت فور أنَذَر بيرفيوم"],
+["According to our policy, opened perfumes cannot be returned.","حسب سياستنا، العطور المفتوحة ما بترجعش.","أكوردِنج تو آور بوليسي، أوبِند بيرفيومز كانوت بي ريتيرند"],
+["Let me call my manager to help you.","خليني أنادي المدير يساعدك.","لِت مي كول ماي مانِجَر تو هِلب يو"]]},
+{k:"close",t:"قفل البيعة والمتابعة",d:"تغليف، فاتورة، رجوع العميل",ic:"bag",c:"#2d7d5e",p:[
+["Great choice!","اختيار رائع!","جريت تشويس!"],
+["Shall I pack it for you?","أغلفهولك؟","شال آي باك إت فور يو؟"],
+["Would you like a body spray with it?","تحب بخاخ جسم معاه؟","وُد يو لايك أ بادي سبراي ويذ إت؟"],
+["Here is your receipt.","دي فاتورتك.","هير إز يور ريسيت"],
+["Can I have your phone number for our offers?","ممكن رقمك عشان نبعتلك العروض؟","كان آي هاف يور فون نامبَر فور آور أوفَرز؟"],
+["Keep the perfume away from heat and sunlight.","خلي العطر بعيد عن الحرارة والشمس.","كيب ذَ بيرفيوم أواي فروم هيت آند سانلايت"],
+["Thank you, and enjoy your new perfume.","شكرًا، واستمتع بعطرك الجديد.","ثانك يو، آند إنجوي يور نيو بيرفيوم"],
+["We hope to see you again soon.","نتمنى نشوفك تاني قريب.","وي هوب تو سي يو أجين سون"]]}];
+MOD.forEach((m,mi)=>m.p=m.p.map((r,i)=>({id:m.k+"_"+i,en:r[0],ar:r[1],tr:r[2],m:mi})));
+const ALLP=MOD.flatMap(m=>m.p);
+const TAGN={fresh:"منعش",sweet:"حلو دافي",woody:"خشبي",oud:"عود وشرقي",rose:"ورد",musk:"مسك",day:"يومي",evening:"سهرات",summer:"صيف",guests:"ضيوف"};
+const PROD=[
+{n:"Noir",na:"نوار",fam:"شرقي",g:"u",c:"#2a1a22",tags:["oud","woody","evening"],top:["berries","التوت"],heart:["iris","السوسن"],base:["tobacco, leather and oud","التبغ والجلد والعود"]},
+{n:"Abaq",na:"عبق",fam:"خشبي",g:"u",c:"#8a5a2b",tags:["woody","fresh","day"],top:["bergamot","البرغموت"],heart:["rosewood","خشب الورد"],base:["cedar, patchouli and sandalwood","خشب الأرز والباتشولي والصندل"]},
+{n:"Pure Musk Classic",na:"مسك نقي كلاسيك",fam:"مسك",g:"u",c:"#d7c7b8",tags:["musk","fresh","day","summer"],top:["orange blossom","زهر البرتقال"],heart:["Egyptian jasmine","الياسمين المصري"],base:["musk","المسك"]},
+{n:"Royale",na:"رويال",fam:"شرقي زهري",g:"u",c:"#7a2236",tags:["rose","oud","evening","guests"],top:["flowers and citrus","الزهور والحمضيات"],heart:["rose, saffron and oud","الورد والزعفران والعود"],base:["amber, sandalwood and musk","العنبر والصندل والمسك"]},
+{n:"Dark",na:"دارك",fam:"شرقي حلو",g:"u",c:"#3b1f2b",tags:["sweet","evening"],top:["caviar accord, cherry and davana","الكافيار والكرز والدافانا"],heart:["sandalwood, cinnamon and caramel","الصندل والقرفة والكراميل"],base:["labdanum, vanilla and musk","اللابدانوم والفانيليا والمسك"]},
+{n:"Boisée",na:"بوازيه",fam:"خشبي حار",g:"u",c:"#6b4a2e",tags:["woody","evening","day"],say:["It's a woody and spicy fragrance.","ده عطر خشبي بلمسة حارة."]},
+{n:"Cuir",na:"كوير",fam:"جلدي",g:"u",c:"#5a3a2a",tags:["woody","oud","evening"],say:["It's a leather fragrance for men and women.","ده عطر جلدي للرجال والستات."]},
+{n:"Ice",na:"آيس",fam:"منعش",g:"u",c:"#7fb4cf",tags:["fresh","summer","day"],say:["It's clean and very fresh, made for hot summers.","ده عطر نظيف ومنعش جدًا، معمول للصيف الحر."]},
+{n:"Wood Gray",na:"وود جراي",fam:"خشبي مائي",g:"u",c:"#8d949a",tags:["fresh","woody","sweet","summer"],say:["It's a fresh, woody and slightly sweet scent, like a day by the sea.","ده عطر منعش خشبي وحلو شوية، زي يوم على البحر."]},
+{n:"Rose de Mai",na:"روز دي ماي",fam:"وردي",g:"w",c:"#d98aa0",tags:["rose","day"],say:["It's a beautiful rose perfume for women.","ده عطر ورد جميل للستات."]},
+{n:"Oud Al Bayt",na:"عود البيت",fam:"بخور",g:"u",c:"#4a2c1c",tags:["oud","guests"],say:["It's a practical daily bakhoor for welcoming guests at home.","ده بخور يومي عملي لاستقبال الضيوف في البيت."]}];
+const RP=[
+{k:"wife",t:"هدية لمراته",d:"ترشيح وتغليف",ic:"gift",c:"#b5455c",who:"زوج بيدور على هدية",l:[
+["Hi, I need a gift for my wife.","أهلًا، محتاج هدية لمراتي.","Of course. What kind of scents does she usually like?","اسأله مراته بتحب أنهي روايح"],
+["She likes roses.","بتحب الورد.","The heart has rose and saffron.","قوله إن العطر ده قلبه ورد وزعفران"],
+["It smells beautiful. Can you wrap it?","ريحته حلوة، ممكن تغلّفه؟","Of course. Shall I add a gift card with your message?","وافق واعرض كارت هدية"],
+["Yes, please.","أيوه لو سمحت.","Here is your receipt. Your wife will love this one.","اديله الفاتورة وقوله مراته هتحبه"]]},
+{k:"tourist",t:"سائح بيسأل عن العود",d:"شرح العود والبخور",ic:"smoke",c:"#5a3825",who:"سائح أجنبي",l:[
+["Hello! What is this smell?","أهلًا! إيه الريحة دي؟","This is our premium oud for bakhoor.","قوله ده عودنا الفاخر للبخور"],
+["How do I use it?","أستخدمه إزاي؟","Put one small piece on hot charcoal.","اشرحله يحط حتة على فحم سخن"],
+["I don't have charcoal.","معنديش فحم.","Use an electric burner if you don't have charcoal.","انصحه بمبخرة كهربا"],
+["Great, I'll take it.","تمام، هاخده.","Great choice! Shall I pack it for you?","امدح اختياره واعرض تغليفه"]]},
+{k:"budget",t:"عميل شايف السعر غالي",d:"بدائل وعروض",ic:"tag",c:"#d08a1c",who:"عميل متردد",l:[
+["This is too expensive for me.","ده غالي عليا.","I understand. Let me show you something within your budget.","اتفهّمه واعرض حاجة في ميزانيته"],
+["Is there a smaller size?","في مقاس أصغر؟","Yes. This size is more economical.","قوله المقاس ده أوفر"],
+["Do you have any offers?","في عروض؟","We have a special offer on this collection today.","قوله في عرض خاص النهارده"],
+["Okay, I'll buy it.","ماشي، هشتريه.","Would you like to pay by cash or card?","اسأله هيدفع إزاي"]]},
+{k:"summer",t:"عطر منعش للصيف",d:"تجربة على ورقة",ic:"strip",c:"#2f7fa0",who:"شاب بيدور على حاجة خفيفة",l:[
+["I want something fresh for the summer.","عايز حاجة منعشة للصيف.","This one is light and fresh, perfect for summer.","رشّحله عطر خفيف ومنعش"],
+["Can I try it?","ممكن أجربه؟","Let me spray it on a tester strip for you.","رشّه على ورقة تجربة"],
+["Nice! Will it last long?","حلو! هيثبت؟","Layer the musk with your perfume for a longer scent.","انصحه يحط مسك مع العطر"],
+["Good idea. I'll take both.","فكرة حلوة، هاخد الاتنين.","Great choice! Here is your receipt.","امدح اختياره واديله الفاتورة"]]},
+{k:"return",t:"عميل عايز يرجّع عطر",d:"شكوى باحترافية",ic:"shield",c:"#6b4fa0",who:"عميل مش مبسوط",l:[
+["I bought this yesterday, but I don't like it.","اشتريته امبارح ومش عاجبني.","I'm sorry about that. Do you have the receipt?","اعتذر واسأله على الفاتورة"],
+["Yes, here it is.","أيوه، اتفضل.","We can exchange it for another perfume.","قوله ممكن يبدّله بعطر تاني"],
+["Can I get my money back?","ممكن أسترد فلوسي؟","Let me call my manager to help you.","قوله هتنادي المدير يساعده"]]},
+{k:"ramadan",t:"تحضيرات رمضان والضيوف",d:"بخور وأطقم هدايا",ic:"bag",c:"#2d7d5e",who:"زبونة بتجهز لرمضان",l:[
+["Ramadan is coming. I need bakhoor for my guests.","رمضان جاي ومحتاجة بخور للضيوف.","Bakhoor is perfect for welcoming guests.","أكّدلها إن البخور مثالي للضيوف"],
+["Which one do you recommend?","تنصحني بأنهي؟","This is our premium oud for bakhoor.","رشّحلها العود الفاخر"],
+["Do you have gift sets too?","عندكم أطقم هدايا كمان؟","Yes. This gift set is very popular.","قولها الطقم ده عليه طلب كبير"],
+["Perfect, I'll take both.","ممتاز، هاخد الاتنين.","Great choice! Shall I pack it for you?","امدح اختيارها واعرض التغليف"]]}];
+const W=[["perfume","عطر","This perfume is very elegant."],["fragrance","عطر / رائحة","It's a woody fragrance."],["scent","ريحة","I love this scent."],["top notes","نوتات المقدمة","The top notes are fresh citrus."],["heart notes","نوتات القلب","The heart notes are rose and jasmine."],["base notes","نوتات القاعدة","The base notes last the longest."],["longevity","الثبات","This perfume has great longevity."],["sillage","الفوحان / الأثر","Its sillage fills the room."],["projection","الانتشار","The projection is strong in the evening."],["eau de parfum","أو دو بارفان","This is an eau de parfum."],["concentration","التركيز","Perfume oils have a high concentration."],["unisex","للجنسين","This scent is unisex."],["oud","عود","Oud has a deep, warm smell."],["bakhoor","بخور","Light the bakhoor before guests arrive."],["incense burner","مبخرة","Use the incense burner carefully."],["charcoal","فحم","Put the oud on hot charcoal."],["musk","مسك","White musk is soft and clean."],["amber","عنبر","Amber makes the base warm."],["saffron","زعفران","Saffron adds a rich touch."],["rose","ورد","This one is full of rose."],["jasmine","ياسمين","Jasmine is a classic heart note."],["sandalwood","خشب الصندل","Sandalwood is creamy and soft."],["vanilla","فانيليا","Vanilla makes it sweet."],["bergamot","برغموت","Bergamot is fresh and bright."],["citrus","حمضيات","Citrus notes are great for summer."],["leather","جلد","Leather gives a strong character."],["tobacco","تبغ","Tobacco adds warmth."],["woody","خشبي","He prefers woody perfumes."],["floral","زهري","She likes floral scents."],["fresh","منعش","I need something fresh."],["sweet","حلو","This perfume is a bit sweet."],["perfume oil","دهن عطر","One drop of perfume oil is enough."],["body spray","بخاخ جسم","Take a body spray for the gym."],["tester","عينة تجربة (تستر)","You can try the tester."],["tester strip","ورقة تجربة","Smell the tester strip."],["sample","عينة","Here is a free sample."],["gift set","طقم هدايا","The gift set has three items."],["gift-wrap","يغلّف هدية","Shall I gift-wrap it?"],["bottle","زجاجة","The bottle is 100 ml."],["discount","خصم","There is a discount today."],["installments","تقسيط","You can pay in installments."],["receipt","فاتورة / إيصال","Keep your receipt."],["exchange","استبدال","You can exchange it within the policy period."],["refund","استرداد المبلغ","Refunds need the manager's approval."],["loyalty points","نقاط الولاء","You earned loyalty points."],["best seller","الأكثر مبيعًا","This is our best seller."],["new arrival","وصل حديثًا","This is a new arrival."],["limited edition","إصدار محدود","It's a limited edition."],["layering","دمج العطور","Layering musk with oud is popular."],["long-lasting","ثابت","She wants a long-lasting perfume."]].map((r,i)=>({id:"w"+i,en:r[0],ar:r[1],ex:r[2]}));
+
+/* ================= STATE ================= */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const ymd=d=>d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+const today=()=>ymd(new Date());
+const FRESH=()=>({name:"ياسر",rate:.9,voice:"",tr:true,best:{},att:0,sum:0,box:{},due:{},days:{},dd:{},rp:{},sprint:0,engine:""});
+let S=null;try{S=JSON.parse(localStorage.getItem("perfume_en_pro1"))}catch(e){}
+S=Object.assign(FRESH(),S||{});
+const save=()=>{try{localStorage.setItem("perfume_en_pro1",JSON.stringify(S))}catch(e){}};
+const dd=()=>S.dd[today()]||(S.dd[today()]={p:0,r:0,w:0});
+const bump=k=>{S.days[today()]=(S.days[today()]||0)+1;if(k)dd()[k]++;save();head()};
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2800)};
+function openModal(h){$("pane").innerHTML=h;$("modal").classList.add("on");$("pane").querySelectorAll("[data-close]").forEach(b=>b.onclick=closeModal)}
+function closeModal(){$("modal").classList.remove("on")}
+$("modal").onclick=e=>{if(e.target===$("modal"))closeModal()};
+function fillVoices(){const s=$("sVoice");if(!s)return;s.innerHTML='<option value="">تلقائي</option>'+VOICES.map(v=>'<option value="'+esc(v.name)+'"'+(v.name===S.voice?" selected":"")+">"+esc(v.name+" ("+v.lang+")")+"</option>").join("")}
+
+/* ================= VOICE OUT ================= */
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+let VOICES=[];
+function loadVoices(){try{VOICES=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang));fillVoices()}catch(e){}}
+try{speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
+loadVoices();
+function pickVoice(){if(!VOICES.length)return null;return VOICES.find(v=>v.name===S.voice)||VOICES.find(v=>/en[-_]US/i.test(v.lang)&&/Google|Natural|Enhanced|Premium|Samantha/i.test(v.name))||VOICES.find(v=>/en[-_](US|GB)/i.test(v.lang))||VOICES[0]}
+let AUD=null,TTSLOG=[];
+function netSpeak(text,slow,onend){/* fallback: online English voice as a normal audio file (works when the phone's speech engine is silent) */
+  try{if(AUD){AUD.pause()}const q=encodeURIComponent(text.slice(0,200));AUD=new Audio("https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&ttsspeed="+(slow?"0.3":"1")+"&q="+q);AUD.playbackRate=slow?0.85:1;
+    AUD.onended=()=>{onend&&onend()};AUD.onerror=()=>{TTSLOG.push("net:error");toast(IOS?"مفيش صوت: شيل التليفون من الوضع الصامت وعلّي الصوت":"مفيش صوت: علّي صوت الوسائط");onend&&onend()};
+    const p=AUD.play();if(p&&p.catch)p.catch(e=>{TTSLOG.push("net:"+e.name);toast("اضغط زرار الاستماع تاني");onend&&onend()})}catch(e){TTSLOG.push("net:"+e.message);onend&&onend()}}
+function speak(text,slow,onend){const ss=window.speechSynthesis;
+  if(S.engine==="net"||!ss||!window.SpeechSynthesisUtterance){netSpeak(text,slow,onend);return}
+  let started=false,done=false;const fin=()=>{if(!done){done=true;onend&&onend()}};
+  const go=()=>{try{const u=new SpeechSynthesisUtterance(text);u.lang="en-US";const v=S.voice?VOICES.find(x=>x.name===S.voice):(IOS?null:pickVoice());if(v){u.voice=v;u.lang=v.lang}
+    u.rate=slow?Math.max(.5,S.rate*.72):S.rate;u.volume=1;u.onstart=()=>{started=true;TTSLOG.push("ok")};u.onend=fin;u.onerror=e=>{TTSLOG.push("tts:"+(e.error||"err"));if(!started){netSpeak(text,slow,fin)}else fin()};
+    ss.speak(u);try{ss.resume()}catch(e){}
+    setTimeout(()=>{if(!started&&!done){TTSLOG.push("tts:silent");try{ss.cancel()}catch(e){}netSpeak(text,slow,fin)}},1300)}catch(e){TTSLOG.push("tts:"+e.message);netSpeak(text,slow,onend)}};
+  if(ss.speaking||ss.pending){ss.cancel();setTimeout(go,150)}else go()}
+
+/* ================= PHONE MIC (Web Speech API) ================= */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let rec=null,recBtn=null;
+function micHelp(kind){if(kind==="nosr"&&IOS)kind="ios";const map={
+ ios:"<p>على الآيفون، المعاينة اللي جوّه التطبيقات (Claude أو واتساب) ما بتسمحش للصفحة تفتح المايك.</p><ol class='steps'><li>البرنامج معمول أساسًا للأندرويد على <b>Chrome</b>، وهناك المايك بيشتغل مباشرة.</li><li>على الآيفون: اضغط <b>Aa</b> واكتب الجملة، أو استخدم زرار المايك اللي في الكيبورد عشان تملي الجملة، وبعدين اضغط Enter عشان تتقيّم.</li></ol>",
+ nosr:"<p>المتصفح ده ما بيدعمش التعرّف على الصوت.</p><ol class='steps'><li>افتح الملف في <b>Google Chrome</b>.</li><li>لو اتفتح من واتساب في متصفح تاني: اضغط ⋮ ثم <b>فتح في Chrome</b>.</li></ol>",
+ denied:"<p>المايك مقفول للصفحة دي.</p><ol class='steps'><li>اضغط على علامة القفل أو ⓘ جنب العنوان فوق في Chrome.</li><li>ادخل على <b>الأذونات</b> ← <b>الميكروفون</b> ← <b>سماح</b>.</li><li>ارجع للصفحة واضغط زرار المايك تاني.</li><li>لو لسه مش شغال: احفظ الملف في التليفون وافتحه من تطبيق <b>الملفات</b> بـ Chrome.</li></ol>",
+ net:"<p>التعرّف على الصوت في Chrome محتاج إنترنت. اتأكد إن النت شغال وجرّب تاني.</p>"}[kind];
+ openModal('<div class="h2">تشغيل المايك</div>'+map+'<p class="mute" style="font-size:14px">لحد ما المايك يشتغل، تقدر تكتب الجملة في الخانة وتضغط «قيّم».</p><button class="btn pine" data-close style="width:100%">تمام</button>')}
+function stopRec(){try{rec&&rec.stop()}catch(e){}}
+function listen(btn,onPartial,onDone){
+  if(rec){stopRec();return}
+  if(!SR){micHelp("nosr");return}
+  try{speechSynthesis.cancel()}catch(e){}
+  const r=new SR();rec=r;recBtn=btn;r.lang="en-US";r.interimResults=true;r.maxAlternatives=4;r.continuous=false;
+  let finals=[],shown="",err=null;
+  r.onstart=()=>btn.classList.add("on");
+  r.onresult=e=>{let txt="";finals=[];for(let i=0;i<e.results.length;i++){txt+=e.results[i][0].transcript;if(e.results[i].isFinal){for(let a=0;a<e.results[i].length;a++)finals.push(e.results[i][a].transcript)}}shown=txt;onPartial&&onPartial(txt)};
+  r.onerror=e=>{err=e.error;if(e.error==="not-allowed"||e.error==="service-not-allowed")micHelp("denied");else if(e.error==="network")micHelp("net");else if(e.error==="no-speech")toast("ما سمعتش صوت، قرّب التليفون واتكلم بوضوح");else if(e.error!=="aborted")toast("حصلت مشكلة في المايك، جرّب تاني")};
+  r.onend=()=>{btn.classList.remove("on");rec=null;recBtn=null;const alts=finals.length?finals:(shown?[shown]:[]);if(alts.length)onDone(alts)};
+  try{r.start()}catch(e){rec=null;btn.classList.remove("on");toast("المايك مش جاهز، جرّب تاني")}
+}
+
+/* ================= SCORING ================= */
+const ONES=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"],TENS=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+function n2w(n){n=+n;if(n<20)return ONES[n];if(n<100)return TENS[Math.floor(n/10)]+(n%10?" "+ONES[n%10]:"");if(n<1000)return ONES[Math.floor(n/100)]+" hundred"+(n%100?" "+n2w(n%100):"");if(n<10000)return n2w(Math.floor(n/1000))+" thousand"+(n%1000?" "+n2w(n%1000):"");return String(n)}
+const CONTR={"i'm":"i am","i'll":"i will","i'd":"i would","it's":"it is","that's":"that is","we're":"we are","you're":"you are","they're":"they are","don't":"do not","doesn't":"does not","can't":"cannot","won't":"will not","isn't":"is not","let's":"let us","what's":"what is","he's":"he is","she's":"she is","there's":"there is"};
+const SYN={riyals:"rials",riyal:"rial",reals:"rials",real:"rial",whatsapp:"whatsapp","okay":"ok","colour":"color","flavours":"flavors","flavour":"flavor","check":"cheque","cheque":"cheque"};
+function toks(s){s=String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/(\d+)\s*%/g,"$1 percent").replace(/what's app|whats app/g,"whatsapp").replace(/\d+/g,m=>" "+n2w(m)+" ").replace(/-/g," ");
+  return s.replace(/[^a-z' ]+/g," ").split(/\s+/).filter(Boolean).flatMap(w=>(CONTR[w]||w).split(" ")).map(w=>w.replace(/'/g,"")).map(w=>SYN[w]||w)}
+function grade(target,alts){let best=null;for(const said of alts){const a=toks(target),b=toks(said),n=a.length,m=b.length;const dp=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)dp[i][j]=a[i]===b[j]?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
+  const hit=new Array(n).fill(false);let i=0,j=0;while(i<n&&j<m){if(a[i]===b[j]){hit[i]=true;i++;j++}else if(dp[i+1][j]>=dp[i][j+1])i++;else j++}
+  const pct=n?Math.round(dp[0][0]/n*100):0;if(!best||pct>best.pct){let k=0;const html=target.split(/\s+/).map(w=>{const c=toks(w).length;const ok=c===0||hit.slice(k,k+c).every(Boolean);k+=c;return '<span class="w '+(ok?"ok":"no")+'">'+esc(w)+"</span>"}).join(" ");best={pct,html,said}}}
+  return best||{pct:0,html:esc(target),said:""}}
+const cls=p=>p>=85?"g":p>=60?"y":"r";
+const verdict=p=>p>=95?"ممتاز! نطق واضح زي المحترفين.":p>=85?"جميل جدًا! كلامك مفهوم.":p>=60?"كويس، ركّز على الكلمات الحمرا وعيد.":"اسمع الجملة ببطء وقولها جزء جزء.";
+
+
+
+/* ================= ROUTER ================= */
+const VIEWS=["home","advisor","talk","words","me"];
+function go(v){if(!VIEWS.includes(v))v="home";document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+v));document.querySelectorAll(".tab[data-go]").forEach(t=>t.classList.toggle("on",t.dataset.go===v));try{if(location.hash!=="#"+v)history.replaceState(null,"","#"+v)}catch(e){}window.scrollTo(0,0);({home:renderHome,advisor:renderAdv,talk:renderTalk,words:renderWords,me:renderMe})[v]()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go)});
+window.addEventListener("hashchange",()=>{let h="";try{h=location.hash.slice(1)}catch(e){}go(h)});
+
+/* ================= HOME ================= */
+function streak(){let d=new Date(),n=0;if(!S.days[ymd(d)])d.setDate(d.getDate()-1);while(S.days[ymd(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function head(){$("streak").textContent=streak()}
+const dayIdx=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+const modProg=m=>m.p.filter(p=>(S.best[p.id]||0)>=85).length;
+const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+IC[k]+"</svg>";
+function renderHome(){const h=new Date().getHours();$("hello").textContent=(h<12?"صباح الخير":"مساء الخير")+" يا "+(S.name||"بطل");
+  const t=dd(),items=[["p",8,"جمل نطق","mod"],["r",1,"موقف عميل","talk"],["w",10,"مصطلحات","words"]];
+  $("plan").innerHTML=items.map(x=>{const v=Math.min(t[x[0]],x[1]);return '<button class="pl'+(v>=x[1]?" done":"")+'" data-act="'+x[3]+'"><b>'+v+"/"+x[1]+"</b><span>"+x[2]+'</span><div class="bar"><i style="width:'+(v/x[1]*100)+'%"></i></div></button>'}).join("");
+  $("plan").querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{const a=b.dataset.act;if(a==="mod")openMod(MOD.find(m=>modProg(m)<m.p.length)||MOD[0]);else go(a)});
+  const p=ALLP[dayIdx()%ALLP.length];$("dEn").textContent=p.en;$("dAr").textContent=p.ar;$("dTr").textContent=S.tr?p.tr:"";$("dCat").textContent=MOD[p.m].t;
+  $("dSay").onclick=()=>speak(p.en);$("dGo").onclick=()=>openMod(MOD[p.m],p.id);
+  $("modNote").textContent=MOD.reduce((a,m)=>a+modProg(m),0)+" / "+ALLP.length+" جملة متقنة";
+  $("mods").innerHTML=MOD.map((m,i)=>'<button class="mod" data-m="'+i+'"><div class="ic" style="background:'+m.c+'">'+icon(m.ic)+"</div><b>"+esc(m.t)+"</b><span>"+esc(m.d)+'</span><div class="bar"><i style="width:'+(modProg(m)/m.p.length*100)+'%"></i></div></button>').join("");
+  $("mods").querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>openMod(MOD[+b.dataset.m]))}
+$("goSprint").onclick=()=>sprint();
+$("goFree").onclick=()=>freePractice();
+
+/* ================= SHEET ================= */
+function openSheet(t,s,html){$("shT").textContent=t;$("shS").textContent=s;$("sb").innerHTML=html;$("sheet").classList.add("on");document.body.style.overflow="hidden";$("sb").parentElement.scrollTop=0}
+function closeSheet(){stopRec();clearInterval(spT);try{speechSynthesis.cancel()}catch(e){}if(AUD)try{AUD.pause()}catch(e){}$("sheet").classList.remove("on");document.body.style.overflow="";const v=document.querySelector(".view.on");if(v)go(v.id.slice(2))}
+$("shBack").onclick=closeSheet;
+
+function phraseHTML(p){const b=S.best[p.id];return '<div class="ph" id="c_'+p.id+'"><div class="e en">'+esc(p.en)+'</div><div class="a">'+esc(p.ar)+"</div>"+(S.tr&&p.tr?'<div class="t">'+esc(p.tr)+"</div>":"")+'<div class="acts"><button class="ic" data-say aria-label="اسمع"><svg><use href="#spk"/></svg></button><button class="ic" data-slow aria-label="ببطء"><svg><use href="#slow"/></svg></button><button class="ic mic" data-mic aria-label="اتكلم"><svg><use href="#mic"/></svg></button><button class="ic" data-kb aria-label="اكتب" style="font-weight:700;font-size:13px">Aa</button><span class="badge'+(b!=null?" "+cls(b):"")+'">'+(b!=null?b+"%":"جديدة")+'</span></div><textarea class="say" rows="1" placeholder="Type what you said…" hidden></textarea><div class="heard"></div></div>'}
+function wirePhrase(el,p){const heard=el.querySelector(".heard"),ta=el.querySelector("textarea"),badge=el.querySelector(".badge");
+  const show=g=>{heard.classList.add("on");heard.innerHTML='<div class="row between"><span class="lbl">'+esc(verdict(g.pct))+'</span><b class="badge '+cls(g.pct)+'" style="margin:0">'+g.pct+'%</b></div><div class="en" style="margin-top:6px;font-size:16.5px">'+g.html+'</div>'+(g.said?'<div class="lbl en" style="margin-top:6px">You said: '+esc(g.said)+"</div>":"");S.att++;S.sum+=g.pct;S.best[p.id]=Math.max(S.best[p.id]||0,g.pct);bump("p");badge.className="badge "+cls(S.best[p.id]);badge.textContent=S.best[p.id]+"%"};
+  el.querySelector("[data-say]").onclick=()=>speak(p.en);el.querySelector("[data-slow]").onclick=()=>speak(p.en,true);
+  el.querySelector("[data-mic]").onclick=e=>listen(e.currentTarget,t=>{heard.classList.add("on");heard.innerHTML='<span class="lbl">بسمعك…</span><div class="en">'+esc(t)+"</div>"},alts=>show(grade(p.en,alts)));
+  el.querySelector("[data-kb]").onclick=()=>{ta.hidden=!ta.hidden;if(!ta.hidden)ta.focus()};
+  ta.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();if(ta.value.trim())show(grade(p.en,[ta.value]))}}}
+function openMod(m,focus){openSheet(m.t,m.d+" · "+m.p.length+" جمل",'<p class="mute" style="margin:0 0 12px;font-size:14px">اسمع الجملة، اضغط المايك وقولها. الكلمات الحمرا محتاجة تعيدها.</p>'+m.p.map(phraseHTML).join("")+'<button class="btn plum" id="modQuiz" style="width:100%;margin-top:6px">اختبرني في الدرس ده</button>');
+  m.p.forEach(p=>wirePhrase($("c_"+p.id),p));$("modQuiz").onclick=()=>phraseQuiz(m);
+  if(focus){const el=$("c_"+focus);if(el){el.style.borderColor="var(--gold)";setTimeout(()=>el.scrollIntoView({block:"center"}),50)}}}
+function phraseQuiz(m){const qs=shuf(m.p).slice(0,6);let i=0,ok=0,lock=false;
+  const draw=()=>{if(i>=qs.length){$("sb").innerHTML='<div class="card" style="text-align:center"><div style="font-size:52px;font-weight:700;color:var(--plum)">'+ok+"/"+qs.length+'</div><p>'+(ok>=5?"ممتاز، جاهز للكاونتر!":ok>=3?"كويس، راجع الجمل اللي غلطت فيها.":"ارجع للدرس واسمع الجمل تاني.")+'</p><div class="row"><button class="btn line wide" id="qb">رجوع للدرس</button><button class="btn plum wide" id="qa">مرة تانية</button></div></div>';$("qb").onclick=()=>openMod(m);$("qa").onclick=()=>phraseQuiz(m);return}
+    const q=qs[i],opts=shuf([q,...shuf(ALLP.filter(x=>x!==q)).slice(0,3)]);lock=false;
+    $("sb").innerHTML='<div class="row" style="margin-bottom:12px"><div class="qbar"><i style="width:'+(i/qs.length*100)+'%"></i></div><span class="mute en">'+(i+1)+"/"+qs.length+'</span></div><div class="card"><div class="mute" style="font-size:13px;font-weight:700">إزاي تقول للعميل:</div><div style="font-size:19px;font-weight:600;margin-top:4px">'+esc(q.ar)+'</div></div><div class="opts">'+opts.map(o=>'<button class="opt en" data-id="'+o.id+'">'+esc(o.en)+"</button>").join("")+"</div>";
+    $("sb").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(lock)return;lock=true;const r=b.dataset.id===q.id;b.classList.add(r?"ok":"no");if(!r)$("sb").querySelector('[data-id="'+q.id+'"]').classList.add("ok");if(r)ok++;speak(q.en);setTimeout(()=>{i++;draw()},1400)})};
+  $("shS").textContent="اختبار · "+m.t;draw()}
+
+/* ================= 60s SPRINT ================= */
+let spT=null;
+function sprint(){openSheet("تحدي 60 ثانية","اختار الجملة الإنجليزي الصح بأسرع ما يمكن",'<div class="card" style="text-align:center"><p style="margin:0 0 8px">عندك <b>60 ثانية</b>. هيظهرلك كلام بالعربي، واختار الجملة الإنجليزي الصح بسرعة.</p><p class="mute" style="margin:0 0 14px">أفضل نتيجة ليك: <b>'+(S.sprint||0)+"</b></p>"+'<button class="btn gold" id="spGo" style="width:100%">يلا ابدأ</button></div>');
+  $("spGo").onclick=()=>{let left=60,score=0,wrong=0;const pool=shuf(ALLP);let k=0;
+    const draw=()=>{const q=pool[k%pool.length];k++;const opts=shuf([q,...shuf(ALLP.filter(x=>x!==q)).slice(0,2)]);
+      $("sb").innerHTML='<div class="row between" style="margin-bottom:10px"><div class="timer" id="spL">'+left+'</div><div style="text-align:end"><div style="font-size:28px;font-weight:700;color:var(--mint)">'+score+'</div><div class="mute" style="font-size:12px">صح</div></div></div><div class="card"><div style="font-size:19px;font-weight:600">'+esc(q.ar)+'</div></div><div class="opts">'+opts.map(o=>'<button class="opt en" data-id="'+o.id+'">'+esc(o.en)+"</button>").join("")+"</div>";
+      $("sb").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const r=b.dataset.id===q.id;b.classList.add(r?"ok":"no");if(r)score++;else wrong++;setTimeout(()=>{if(left>0)draw()},r?180:600)})};
+    clearInterval(spT);spT=setInterval(()=>{left--;const l=$("spL");if(l)l.textContent=left;if(left<=0){clearInterval(spT);const best=score>(S.sprint||0);if(best)S.sprint=score;bump();save();
+      $("sb").innerHTML='<div class="card" style="text-align:center"><div class="mute" style="font-weight:700">انتهى الوقت</div><div style="font-size:60px;font-weight:700;color:var(--plum);line-height:1.2">'+score+'</div><p style="margin:0 0 4px">جملة صح في دقيقة'+(wrong?" · "+wrong+" غلط":"")+'</p><p style="margin:0 0 14px;color:var(--gold2);font-weight:700">'+(best?"رقم قياسي جديد! 🏆":"أفضل نتيجة: "+S.sprint)+'</p><div class="row"><button class="btn line wide" id="spB">رجوع</button><button class="btn gold wide" id="spA">حاول تاني</button></div></div>';$("spB").onclick=closeSheet;$("spA").onclick=sprint}},1000);
+    draw()}}
+
+/* ================= FREE PRACTICE ================= */
+function freePractice(){openSheet("تدريب حر","قول أي جملة إنجليزي والبرنامج يكتب اللي سمعه",'<div class="card" style="text-align:center"><p class="mute" style="margin:0 0 12px">اضغط المايك وقول أي جملة لعميل. لو اللي اتكتب هو اللي قصدته، يبقى نطقك واضح.</p><button class="btn mic plum" id="fMic" style="min-width:180px;min-height:64px;font-size:18px"><svg><use href="#mic"/></svg>اتكلم</button><div class="heard" id="fH" style="text-align:start"></div></div><div class="h2" style="font-size:16px">جرّب الجمل دي</div>'+shuf(ALLP).slice(0,4).map(p=>'<div class="ph" style="padding:12px"><div class="en" style="font-weight:600">'+esc(p.en)+'</div><div class="mute" style="font-size:14px">'+esc(p.ar)+"</div></div>").join(""));
+  $("fMic").onclick=e=>listen(e.currentTarget,t=>{$("fH").classList.add("on");$("fH").innerHTML='<div class="en" style="font-size:18px">'+esc(t)+"</div>"},alts=>{bump();$("fH").classList.add("on");$("fH").innerHTML='<span class="lbl">سمعتك بتقول:</span><div class="en" style="font-size:19px;font-weight:600">'+esc(alts[0])+'</div><button class="btn" id="fRep" style="margin-top:8px"><svg><use href="#spk"/></svg>اسمعها بالنطق الصح</button>';$("fRep").onclick=()=>speak(alts[0])})}
+
+/* ================= ADVISOR ================= */
+let advTab="find",ans={who:"",style:"",when:""};
+document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{advTab=b.dataset.a;document.querySelectorAll("[data-a]").forEach(x=>x.classList.toggle("on",x===b));renderAdv()});
+const Q=[["who","العطر لمين؟",[["m","راجل"],["w","ست"],["u","للاتنين / هدية"]]],["style","بيحب أنهي نوع ريحة؟",[["fresh","منعش ونظيف"],["sweet","حلو ودافي"],["woody","خشبي"],["oud","عود وشرقي"],["rose","ورد وزهور"],["musk","مسك ناعم"]]],["when","هيستخدمه إمتى؟",[["day","يومي وشغل"],["evening","سهرات ومناسبات"],["summer","صيف وحر"],["guests","ضيوف ورمضان"]]]];
+function pitch(p){if(p.top)return{en:"This is "+p.n+". It opens with "+p.top[0]+". The heart has "+p.heart[0]+", and the base is "+p.base[0]+".",ar:"ده "+p.na+". بيبدأ بـ"+p.top[1]+"، وقلبه فيه "+p.heart[1]+"، وقاعدته "+p.base[1]+"."};return{en:"This is "+p.n+". "+p.say[0],ar:"ده "+p.na+". "+p.say[1]}}
+function prodCard(p,i){return '<button class="prod" data-p="'+i+'"><svg class="bottle" style="color:'+p.c+'"><use href="#btl"/></svg><div style="flex:1"><b class="en">'+esc(p.n)+'</b><span>'+esc(p.na)+" · "+esc(p.fam)+'</span><div style="margin-top:4px">'+p.tags.slice(0,3).map(t=>'<span class="tagx">'+esc(TAGN[t]||t)+"</span>").join("")+'</div></div><svg width="18" height="18" style="transform:scaleX(-1);color:var(--mute);flex:none"><use href="#chev"/></svg></button>'}
+function renderAdv(){const b=$("advBody");
+  if(advTab==="cat"){b.innerHTML='<p class="mute" style="margin:0 0 10px;font-size:14px">عطور حقيقية من مجموعة الماجد للعود، ومعاها النوتات وجملة جاهزة تقولها للعميل. اضغط على أي عطر.</p>'+PROD.map(prodCard).join("");b.querySelectorAll("[data-p]").forEach(x=>x.onclick=()=>openProd(PROD[+x.dataset.p]));return}
+  b.innerHTML='<div class="card"><div class="mute" style="font-size:13.5px;margin-bottom:10px">جاوب 3 أسئلة عن ذوق العميل، والمستشار يرشّحلك عطر ويديك الجملة اللي تقولها بالإنجليزي.</div>'+Q.map(q=>'<div class="step"><div class="q">'+q[1]+'</div><div class="chips">'+q[2].map(o=>'<button class="chip'+(ans[q[0]]===o[0]?" on":"")+'" data-q="'+q[0]+'" data-v="'+o[0]+'">'+o[1]+"</button>").join("")+"</div></div>").join("")+'<button class="btn gold" id="advGo" style="width:100%">رشّحلي عطر</button></div><div id="advRes"></div>';
+  b.querySelectorAll("[data-q]").forEach(c=>c.onclick=()=>{ans[c.dataset.q]=c.dataset.v;b.querySelectorAll('[data-q="'+c.dataset.q+'"]').forEach(x=>x.classList.toggle("on",x===c))});
+  $("advGo").onclick=()=>{if(!ans.style){toast("اختار نوع الريحة على الأقل");return}
+    const sc=PROD.map(p=>{let s=0;if(p.tags.includes(ans.style))s+=5;if(ans.when&&p.tags.includes(ans.when))s+=3;if(ans.who==="m"&&p.g==="w")s-=6;if(ans.who==="w"&&p.g==="m")s-=6;if(ans.who&&p.g===ans.who)s+=1;return [s,p]}).sort((a,b)=>b[0]-a[0]);
+    const top=sc.filter(x=>x[0]>0).slice(0,3).map(x=>x[1]);const res=top.length?top:[sc[0][1]];
+    $("advRes").innerHTML='<div class="h2" style="font-size:17px">ترشيحات للعميل</div>'+res.map(p=>prodCard(p,PROD.indexOf(p))).join("")+'<p class="mute" style="font-size:13px">اضغط على العطر عشان تشوف النوتات وتتدرب على الجملة اللي تقولها للعميل.</p>';
+    $("advRes").querySelectorAll("[data-p]").forEach(x=>x.onclick=()=>openProd(PROD[+x.dataset.p]));$("advRes").scrollIntoView({behavior:"smooth"});bump()}}
+function openProd(p){const pc=pitch(p),ph={id:"pitch_"+p.n.replace(/\W/g,""),en:pc.en,ar:pc.ar,tr:""},ph2={id:"q_"+p.n.replace(/\W/g,""),en:"Would you like to try "+p.n+" on a tester strip?",ar:"تحب تجرب "+p.na+" على ورقة تجربة؟",tr:""};
+  openSheet(p.n,p.na+" · "+p.fam,'<div class="card" style="display:flex;gap:14px;align-items:center"><svg style="width:64px;height:80px;color:'+p.c+'"><use href="#btl"/></svg><div><b class="en" style="font-size:22px">'+esc(p.n)+'</b><div>'+esc(p.na)+'</div><div style="margin-top:4px">'+p.tags.map(t=>'<span class="tagx">'+esc(TAGN[t]||t)+"</span>").join("")+"</div></div></div>"+
+   (p.top?'<div class="card"><div class="h2" style="font-size:16px;margin-bottom:6px">هرم النوتات <small>Notes pyramid</small></div><div class="pyr"><div class="t1"><b>Top notes · المقدمة</b><span class="en">'+esc(p.top[0])+"</span> · "+esc(p.top[1])+'</div><div class="t2"><b>Heart notes · القلب</b><span class="en">'+esc(p.heart[0])+"</span> · "+esc(p.heart[1])+'</div><div class="t3"><b>Base notes · القاعدة</b><span class="en">'+esc(p.base[0])+"</span> · "+esc(p.base[1])+"</div></div></div>":'<div class="card"><b>الطابع:</b> '+esc(p.say[1])+"</div>")+
+   '<div class="h2" style="font-size:16px">قول للعميل</div>'+phraseHTML(ph)+phraseHTML(ph2)+'<p class="mute" style="font-size:12.5px">المعلومات من مصادر عامة عن العطر. تأكد من السعر والعرض الحالي في الفرع.</p>');
+  wirePhrase($("c_"+ph.id),ph);wirePhrase($("c_"+ph2.id),ph2)}
+
+/* ================= ROLE-PLAY ================= */
+function renderTalk(){$("rps").innerHTML=RP.map((r,i)=>'<button class="rp" data-r="'+i+'"><div class="ic2" style="background:'+r.c+'">'+icon(r.ic)+"</div><div><b>"+esc(r.t)+"</b><span>"+esc(r.d)+" · "+r.l.length+' ردود</span></div><span class="sc">'+(S.rp[r.k]!=null?S.rp[r.k]+"%":"")+'</span><svg width="18" height="18" style="transform:scaleX(-1);color:var(--mute);flex:none"><use href="#chev"/></svg></button>').join("");
+  $("rps").querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>openRP(RP[+b.dataset.r]))}
+function openRP(r){let i=0,scores=[],hard=false;openSheet(r.t,"العميل: "+r.who,'<div class="chips" style="padding-bottom:12px"><button class="chip on" id="mEasy">سهل: الرد ظاهر</button><button class="chip" id="mHard">تحدّي: الرد مخفي</button></div><div class="chat" id="chat"></div>');
+  $("mEasy").onclick=()=>{hard=false;$("mEasy").classList.add("on");$("mHard").classList.remove("on");restart()};$("mHard").onclick=()=>{hard=true;$("mHard").classList.add("on");$("mEasy").classList.remove("on");restart()};
+  const chat=()=>$("chat");
+  const them=(en,ar)=>{const d=document.createElement("div");d.className="bub them";d.innerHTML='<div class="en">'+esc(en)+'</div><div class="tr">'+esc(ar)+'</div>';const b=document.createElement("button");b.className="ic";b.style.cssText="width:36px;height:36px;margin-top:6px";b.innerHTML='<svg><use href="#spk"/></svg>';b.setAttribute("aria-label","اسمع");b.onclick=()=>speak(en);d.appendChild(b);chat().appendChild(d)};
+  const step=()=>{const old=$("task");if(old)old.remove();if(i>=r.l.length){finish();return}const L=r.l[i];them(L[0],L[1]);speak(L[0]);
+    const t=document.createElement("div");t.className="task";t.id="task";t.innerHTML='<div class="h">دورك</div><div class="goal">'+esc(L[3])+'</div><div class="ans en" id="ans"'+(hard?" hidden":"")+">"+esc(L[2])+'</div><div class="row"><button class="btn mic plum wide" id="rMic"><svg><use href="#mic"/></svg>اتكلم</button><button class="ic" id="rSay" aria-label="اسمع الرد"><svg><use href="#spk"/></svg></button><button class="ic" id="rKb" aria-label="اكتب" style="font-weight:700;font-size:13px">Aa</button>'+(hard?'<button class="btn line" id="rShow">اظهر الرد</button>':"")+'</div><textarea class="say" id="rTa" rows="1" placeholder="Type your answer…" hidden></textarea><div class="heard" id="rH"></div>';
+    chat().appendChild(t);t.scrollIntoView({behavior:"smooth",block:"end"});
+    $("rSay").onclick=()=>{$("ans").hidden=false;speak(L[2])};if($("rShow"))$("rShow").onclick=()=>{$("ans").hidden=false};
+    $("rKb").onclick=()=>{$("rTa").hidden=!$("rTa").hidden;if(!$("rTa").hidden)$("rTa").focus()};
+    const done=alts=>{const g=grade(L[2],alts);scores.push(g.pct);S.att++;S.sum+=g.pct;bump();const me=document.createElement("div");me.className="bub me";me.innerHTML='<div class="en">'+esc(g.said||alts[0])+'</div><div class="tr">'+g.pct+"% · "+esc(verdict(g.pct))+"</div>";
+      const fb=document.createElement("div");fb.className="heard on";fb.innerHTML='<span class="lbl">الرد الصح:</span><div class="en" style="font-size:16px">'+g.html+"</div>";
+      $("task").remove();chat().appendChild(me);if(g.pct<85)chat().appendChild(fb);i++;setTimeout(step,g.pct<85?1600:700)};
+    $("rMic").onclick=e=>listen(e.currentTarget,txt=>{$("rH").classList.add("on");$("rH").innerHTML='<span class="lbl">بسمعك…</span><div class="en">'+esc(txt)+"</div>"},done);
+    $("rTa").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();const v=$("rTa").value.trim();if(v)done([v])}}};
+  const finish=()=>{const avg=Math.round(scores.reduce((a,b)=>a+b,0)/scores.length);S.rp[r.k]=Math.max(S.rp[r.k]||0,avg);dd().r++;save();head();
+    const d=document.createElement("div");d.className="card";d.style.textAlign="center";d.innerHTML='<div class="mute" style="font-size:13px;font-weight:700">نتيجة الموقف</div><div style="font-size:48px;font-weight:700;color:var(--plum);line-height:1.2">'+avg+'%</div><p style="margin:4px 0 12px">'+esc(verdict(avg))+'</p><div class="row"><button class="btn line wide" id="rBack">كل المواقف</button><button class="btn plum wide" id="rAgain">عيد الموقف</button></div>';chat().appendChild(d);d.scrollIntoView({behavior:"smooth"});
+    $("rBack").onclick=()=>{closeSheet();go("talk")};$("rAgain").onclick=restart};
+  const restart=()=>{stopRec();chat().innerHTML="";i=0;scores=[];step()};
+  step()}
+
+/* ================= WORDS ================= */
+let wMode="cards",wi=null;const GAP=[0,1,2,4,7,15];
+const mastered=()=>W.filter(w=>(S.box[w.id]||0)>=4).length;
+$("wMode").querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{wMode=b.dataset.m;$("wMode").querySelectorAll("button").forEach(c=>c.classList.toggle("on",c===b));renderWords()});
+function pickW(){const t=dayIdx(),due=W.filter(w=>(S.due[w.id]||0)<=t),pool=(due.length?due:W).slice().sort((a,b)=>(S.box[a.id]||0)-(S.box[b.id]||0)),top=pool.slice(0,5);return top[Math.floor(Math.random()*top.length)]}
+function renderWords(){$("wNote").textContent=mastered()+" / "+W.length+" محفوظة";({cards:wCards,quiz:wQuiz,list:wList})[wMode]()}
+function wCards(){if(!wi)wi=pickW();const b=S.box[wi.id]||0;
+  $("wBody").innerHTML='<div class="flip" id="flip" role="button" tabindex="0" aria-label="اقلب البطاقة"><div class="fc"><div class="face front"><div class="en">'+esc(wi.en)+'</div><div style="opacity:.75;font-size:14px;margin-top:8px">اضغط عشان تشوف المعنى</div><div class="dots">'+[1,2,3,4].map(k=>'<i class="'+(b>=k?"f":"")+'"></i>').join("")+'</div></div><div class="face bk"><div class="ar">'+esc(wi.ar)+'</div><div class="en">'+esc(wi.ex)+'</div></div></div></div><div class="row" style="margin-top:14px"><button class="ic" id="wS" aria-label="اسمع"><svg><use href="#spk"/></svg></button><button class="ic mic" id="wM" aria-label="انطقها"><svg><use href="#mic"/></svg></button><button class="btn line wide" id="wA">مرة تانية</button><button class="btn plum wide" id="wK">عرفتها</button></div><div class="heard" id="wH"></div><p class="mute" style="font-size:13px">الكلمة اللي تعرفها بترجع بعد مدة أطول، واللي بتغلط فيها بترجع بسرعة. بتتحسب محفوظة بعد 4 مرات صح.</p>';
+  const f=()=>{$("flip").classList.toggle("open");if($("flip").classList.contains("open"))speak(wi.ex)};$("flip").onclick=f;$("flip").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}};
+  $("wS").onclick=()=>speak(wi.en);
+  $("wM").onclick=e=>listen(e.currentTarget,t=>{$("wH").classList.add("on");$("wH").innerHTML='<div class="en">'+esc(t)+"</div>"},alts=>{const g=grade(wi.en,alts);$("wH").classList.add("on");$("wH").innerHTML='<b class="badge '+cls(g.pct)+'" style="margin:0">'+g.pct+"%</b> "+esc(verdict(g.pct))});
+  const rate=ok=>{const nb=ok?Math.min(b+1,5):0;S.box[wi.id]=nb;S.due[wi.id]=dayIdx()+(ok?GAP[nb]:0);bump("w");const old=wi;wi=pickW();if(wi===old&&W.length>1)wi=pickW();if(ok&&nb===4)toast("كلمة جديدة محفوظة");renderWords()};
+  $("wK").onclick=()=>rate(true);$("wA").onclick=()=>rate(false)}
+function wQuiz(){const qs=shuf(W).slice(0,8);let i=0,ok=0;
+  const draw=()=>{if(i>=qs.length){$("wBody").innerHTML='<div class="card" style="text-align:center"><div style="font-size:50px;font-weight:700;color:var(--plum)">'+ok+"/"+qs.length+'</div><p>'+(ok>=7?"ممتاز!":ok>=5?"كويس جدًا":"راجع البطاقات وجرّب تاني")+'</p><button class="btn plum" id="qa" style="width:100%">اختبار جديد</button></div>';$("qa").onclick=wQuiz;return}
+    const q=qs[i],type=i%2,opts=shuf([q,...shuf(W.filter(x=>x!==q)).slice(0,3)]);
+    $("wBody").innerHTML='<div class="row" style="margin-bottom:12px"><div class="qbar"><i style="width:'+(i/qs.length*100)+'%"></i></div><span class="mute en">'+(i+1)+"/"+qs.length+'</span></div><div class="card" style="text-align:center">'+(type?'<div class="mute" style="font-size:13px;font-weight:700">اسمع واختار الكلمة</div><button class="btn plum" id="qp" style="margin-top:8px"><svg><use href="#spk"/></svg>اسمع</button>':'<div class="mute" style="font-size:13px;font-weight:700">معنى الكلمة دي إيه؟</div><div class="en" style="font-size:28px;font-weight:700;margin-top:4px">'+esc(q.en)+"</div>")+'</div><div class="opts">'+opts.map(o=>'<button class="opt'+(type?" en":"")+'" data-id="'+o.id+'">'+esc(type?o.en:o.ar)+"</button>").join("")+"</div>";
+    if(type){$("qp").onclick=()=>speak(q.en);setTimeout(()=>speak(q.en),250)}
+    let lock=false;$("wBody").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(lock)return;lock=true;const r=b.dataset.id===q.id;b.classList.add(r?"ok":"no");if(!r)$("wBody").querySelector('[data-id="'+q.id+'"]').classList.add("ok");if(r){ok++;bump("w")}if(!type)speak(q.en);setTimeout(()=>{i++;draw()},1200)})};
+  draw()}
+function wList(){$("wBody").innerHTML='<input type="text" id="wq" placeholder="دوّر على كلمة… / search" style="margin-bottom:10px"><div id="wl"></div>';
+  const draw=f=>{f=(f||"").toLowerCase();$("wl").innerHTML=W.filter(w=>!f||w.en.includes(f)||w.ar.includes(f)).map(w=>'<div class="ph" style="padding:12px"><div class="row between" style="flex-wrap:nowrap"><div><b class="en" style="font-size:17px">'+esc(w.en)+'</b> · <span>'+esc(w.ar)+'</span><div class="en mute" style="font-size:14px">'+esc(w.ex)+'</div></div><button class="ic" data-w="'+w.id+'" aria-label="اسمع"><svg><use href="#spk"/></svg></button></div></div>').join("")||'<p class="mute">مفيش نتايج.</p>';
+    $("wl").querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{const w=W.find(x=>x.id===b.dataset.w);speak(w.en+". "+w.ex)})};
+  $("wq").oninput=e=>draw(e.target.value);draw("")}
+
+/* ================= ME ================= */
+function engUI(){$("eAuto").classList.toggle("on",S.engine!=="net");$("eNet").classList.toggle("on",S.engine==="net")}
+function renderMe(){const avg=S.att?Math.round(S.sum/S.att)+"%":"–",tot=Object.values(S.days).reduce((a,b)=>a+b,0),good=Object.values(S.best).filter(v=>v>=85).length;
+  $("stats").innerHTML=[[streak(),"يوم متتالي"],[tot,"تمرين"],[avg,"متوسط النطق"],[good,"جملة متقنة"],[mastered()+"/"+W.length,"مصطلح محفوظ"],[S.sprint||0,"رقمك في تحدي 60 ثانية"]].map(s=>'<div class="stat"><b>'+esc(s[0])+"</b><span>"+s[1]+"</span></div>").join("");
+  const ds=[];for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);ds.push(S.days[ymd(d)]||0)}const mx=Math.max(8,...ds);
+  $("days").innerHTML=ds.map(v=>'<div class="'+(v?"":"z")+'" style="height:'+(v?Math.max(8,v/mx*100):5)+'%"></div>').join("");
+  const weak=ALLP.filter(p=>S.best[p.id]!=null&&S.best[p.id]<85).sort((a,b)=>S.best[a.id]-S.best[b.id]).slice(0,6);
+  $("weak").innerHTML=weak.length?weak.map(p=>'<button data-p="'+p.id+'" style="display:flex;justify-content:space-between;gap:10px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 0;font:inherit;color:inherit;text-align:start;cursor:pointer"><span class="en" style="flex:1">'+esc(p.en)+'</span><b class="badge '+cls(S.best[p.id])+'" style="margin:0">'+S.best[p.id]+"%</b></button>").join(""):'<p class="mute" style="margin:0">لسه مفيش. لما تتدرب، الجمل اللي محتاجة مراجعة هتظهر هنا.</p>';
+  $("weak").querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{const p=ALLP.find(x=>x.id===b.dataset.p);openMod(MOD[p.m],p.id)});
+  $("sName").value=S.name;$("sRate").value=S.rate;$("rateV").textContent="×"+(+S.rate).toFixed(2);$("sTr").textContent=S.tr?"ظاهرة ✓":"مخفية";$("sTr").classList.toggle("on",S.tr);engUI();fillVoices()}
+$("sName").onchange=e=>{S.name=e.target.value.trim();save();toast("اتحفظ الاسم")};
+$("sRate").oninput=e=>{S.rate=+e.target.value;$("rateV").textContent="×"+S.rate.toFixed(2);save()};
+$("sRate").onchange=()=>speak("This is the new speaking speed.");
+$("sVoice").onchange=e=>{S.voice=e.target.value;save();speak("Hello! I will be your English voice.")};
+$("sTr").onclick=()=>{S.tr=!S.tr;save();renderMe()};
+$("eAuto").onclick=()=>{S.engine="";save();engUI();speak("This is your phone voice.")};
+$("eNet").onclick=()=>{S.engine="net";save();engUI();speak("This is the online voice.")};
+$("ttsTest").onclick=()=>{TTSLOG=[];speak("Hello! Welcome to our perfume shop.");setTimeout(()=>openModal('<div class="h2">نتيجة اختبار الصوت</div><p>لو سمعت الجملة يبقى الصوت شغال تمام.</p><p class="mute en" style="font-size:13px">engine: '+(S.engine||"auto")+" · voices: "+VOICES.length+" · "+esc(TTSLOG.join(", ")||"-")+'</p><p class="mute" style="font-size:14px">لو ما سمعتش: شيل التليفون من الصامت، علّي الصوت، واختار «صوت أونلاين».</p><button class="btn plum" data-close style="width:100%">تمام</button>'),3500)};
+$("micTest").onclick=e=>listen(e.currentTarget,t=>toast(t),alts=>openModal('<div class="h2">المايك شغال</div><p>سمعتك بتقول:</p><p class="en" style="font-size:19px;font-weight:600">'+esc(alts[0])+'</p><button class="btn plum" data-close style="width:100%">تمام</button>'));
+$("reset").onclick=()=>{openModal('<div class="h2">مسح كل التقدّم؟</div><p class="mute">هتتمسح كل النتايج والمصطلحات المحفوظة والأيام. مش هينفع ترجعها.</p><div class="row"><button class="btn line wide" data-close>إلغاء</button><button class="btn plum wide" id="doR">امسح</button></div>');$("doR").onclick=()=>{const n=S.name,r=S.rate,v=S.voice,en=S.engine;S=FRESH();S.name=n;S.rate=r;S.voice=v;S.engine=en;save();closeModal();head();renderMe();toast("اتمسح التقدّم")}};
+
+/* ================= START ================= */
+function welcome(){openModal('<div style="text-align:center"><div class="mark" style="width:64px;height:64px;border-radius:18px;margin:0 auto 10px"><svg viewBox="0 0 24 24" fill="none" stroke="#2a1a00" stroke-width="2" stroke-linecap="round" style="width:36px;height:36px"><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M10 6v2M14 6v2"/><rect x="5" y="8" width="14" height="14" rx="4"/></svg></div><div class="h2" style="justify-content:center;font-size:22px;margin-bottom:2px"><span class="en">Perfume Sales English</span></div><p class="mute" style="margin:0 0 4px">إنجليزي مبيعات العطور والعود</p><p style="margin:0 0 14px;font-size:13px">تطوير <b class="en">Mr. Moataz Elkady</b></p></div><label class="f" for="wName">اسمك</label><input type="text" id="wName" maxlength="30" value="'+esc(S.name)+'"><p class="mute" style="font-size:13.5px">البرنامج بيستخدم مايك التليفون مباشرة. أول ما تضغط زرار المايك، المتصفح هيسألك: اختار <b>سماح</b>.</p><button class="btn plum" id="wGo" style="width:100%">يلا نبدأ</button>');
+  $("wGo").onclick=()=>{S.name=$("wName").value.trim()||"ياسر";S.started=1;save();closeModal();renderHome()}}
+head();let h0="";try{h0=location.hash.slice(1)}catch(e){}
+go(h0||"home");if(!S.started)welcome();
+}
+</script>
+</body>
+</html>
