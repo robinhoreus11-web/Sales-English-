@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0f3d35">
+<meta name="description" content="Sales English Pro – تطوير Mr. Moataz Elkady">
+<title>Sales English Pro – إنجليزي المبيعات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a confident field-sales coach: crisp, businesslike, encouraging; Arabic guidance with English practice
+   IDEA: a route-sales tablet: today's route card, order pad, delivery truck heading out from Oman to Yemen and the port
+   PICTURE: a juice delivery truck loaded with mango and orange cartons on a road band in the home hero
+   COLOUR and TYPE: deep pine #0f3d35 dominant, sand #f6f3ec ground, mango #ff9f1c accent, mint #12a46b for correct; IBM Plex Sans Arabic
+   LAYOUT: phone-first column up to 600px, bottom tab bar, module pages with phrase cards, full-screen role-play sheet */
+:root{color-scheme:light;--pine:#0f3d35;--pine2:#0a2c26;--sand:#f6f3ec;--card:#fff;--ink:#14221f;--mute:#5d6b67;--line:#e4e0d6;--mango:#ff9f1c;--mango2:#e07f00;--mint:#12a46b;--red:#d9434b;--soft:#eef5f2}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--sand);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic",system-ui,Tahoma,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.en{direction:ltr;unicode-bidi:isolate}
+.app{max-width:600px;margin:0 auto;min-height:100vh;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+header.top{background:var(--pine);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 18px 8px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px}
+.mark{width:40px;height:40px;border-radius:12px;background:var(--mango);display:grid;place-items:center;flex:none}
+.mark svg{width:24px;height:24px}
+.brand b{display:block;font-size:17px;font-weight:700;line-height:1.15;letter-spacing:.2px}
+.brand small{display:block;font-size:11px;opacity:.8;line-height:1.3;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border-radius:99px;padding:5px 12px;font-weight:700;font-size:14px;white-space:nowrap}
+.pill svg{width:16px;height:16px}
+.view{display:none}.view.on{display:block;animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.hero{background:var(--pine);color:#fff;padding:6px 18px 0;border-radius:0 0 28px 28px;overflow:hidden}
+.hero h1{font-size:clamp(25px,6.6vw,32px);line-height:1.2;margin:4px 0 4px;font-weight:700;text-wrap:balance}
+.hero p{margin:0;opacity:.85;font-size:15px}
+.truck{display:block;width:100%;height:auto;margin-top:8px}
+.sec{padding:16px 18px}
+.h2{font-size:19px;font-weight:700;margin:0 0 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.h2 small{font-size:13px;color:var(--mute);font-weight:500}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 1px 0 rgba(20,34,31,.04),0 8px 24px -18px rgba(20,34,31,.4)}
+.btn{appearance:none;border:1px solid transparent;border-radius:14px;min-height:48px;padding:10px 16px;font:inherit;font-weight:700;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;background:var(--soft);color:var(--pine);transition:transform .1s}
+.btn:active{transform:scale(.97)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.pine{background:var(--pine);color:#fff}
+.btn.mango{background:var(--mango);color:#2b1700}
+.btn.line{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn.wide{flex:1 1 0}
+.btn:disabled{opacity:.5}
+:is(.btn,.chip,.tab,.mod,.rp,.opt,input,textarea,select,.ic):focus-visible{outline:3px solid var(--mango);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.between{justify-content:space-between}
+.mute{color:var(--mute)}
+/* plan */
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:-34px;position:relative;z-index:1;padding:0 18px}
+.pl{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 10px;text-align:center;box-shadow:0 10px 24px -16px rgba(0,0,0,.45);cursor:pointer;font:inherit;color:var(--ink)}
+.pl b{display:block;font-size:22px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.pl span{font-size:12px;color:var(--mute)}
+.pl .bar{height:5px;border-radius:5px;background:var(--line);margin-top:8px;overflow:hidden}.pl .bar i{display:block;height:100%;background:var(--mango)}
+.pl.done .bar i{background:var(--mint)}
+/* modules */
+.mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mod{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;text-align:start;font:inherit;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:4px;min-height:132px}
+.mod .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff}
+.mod .ic svg{width:22px;height:22px}
+.mod b{font-size:16px;font-weight:700;line-height:1.3;margin-top:4px}
+.mod span{font-size:12.5px;color:var(--mute)}
+.mod .bar{margin-top:auto;height:5px;border-radius:5px;background:var(--line);overflow:hidden}.mod .bar i{display:block;height:100%;background:var(--mint)}
+/* phrase cards */
+.ph{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px}
+.ph .e{font-size:18px;font-weight:600;line-height:1.45}
+.ph .a{color:var(--ink);font-size:15px;margin-top:4px}
+.ph .t{color:var(--mango2);font-size:14px;margin-top:2px}
+.ph .acts{display:flex;gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap}
+.ic{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--pine);display:grid;place-items:center;cursor:pointer;flex:none}
+.ic svg{width:21px;height:21px}
+.ic.mic{background:var(--pine);color:#fff;border-color:var(--pine)}
+.ic.mic.on,.btn.mic.on{background:var(--red);border-color:var(--red);color:#fff;animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(217,67,75,.45)}100%{box-shadow:0 0 0 14px rgba(217,67,75,0)}}
+.badge{margin-inline-start:auto;font-size:13px;font-weight:700;border-radius:10px;padding:3px 10px;background:var(--soft);color:var(--mute);font-variant-numeric:tabular-nums}
+.badge.g{background:#dff5ea;color:#0b7a4e}.badge.y{background:#fff0d9;color:#a85b00}.badge.r{background:#fde4e5;color:#a9232b}
+.heard{margin-top:10px;border-radius:12px;background:var(--soft);padding:10px 12px;display:none;font-size:15px}
+.heard.on{display:block;animation:in .25s}
+.heard .lbl{font-size:12px;color:var(--mute)}
+.w{display:inline-block;padding:0 3px;border-radius:5px;margin:1px}
+.w.ok{color:#0b7a4e}.w.no{background:var(--red);color:#fff}
+/* page sheet */
+.sheet{position:fixed;inset:0;z-index:20;background:var(--sand);display:none;flex-direction:column}
+.sheet.on{display:flex;animation:in .3s}
+.sh{background:var(--pine);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 14px}
+.shtop{display:flex;align-items:center;gap:12px;max-width:600px;margin:0 auto}
+.back{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+.back svg{width:22px;height:22px}
+.shtop b{font-size:19px;font-weight:700;display:block;line-height:1.25}
+.shtop small{opacity:.8;font-size:13px}
+.sbody{flex:1;overflow-y:auto;padding:14px 16px calc(24px + env(safe-area-inset-bottom))}
+.sbody>div{max-width:600px;margin:0 auto}
+/* role-play */
+.rps{display:grid;gap:10px}
+.rp{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;cursor:pointer;font:inherit;color:var(--ink);text-align:start;width:100%}
+.rp .ic2{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff;flex:none}
+.rp .ic2 svg{width:24px;height:24px}
+.rp b{display:block;font-weight:700}.rp span{font-size:13px;color:var(--mute)}
+.rp .sc{margin-inline-start:auto;font-weight:700;font-size:14px;color:var(--mint);white-space:nowrap}
+.chat{display:flex;flex-direction:column;gap:10px}
+.bub{max-width:88%;padding:12px 14px;border-radius:18px;font-size:16px}
+.bub.them{align-self:flex-start;background:#fff;border:1px solid var(--line);border-start-start-radius:6px}
+.bub.me{align-self:flex-end;background:var(--pine);color:#fff;border-start-end-radius:6px}
+.bub .tr{font-size:13.5px;color:var(--mute);margin-top:3px}
+.bub.me .tr{color:rgba(255,255,255,.75)}
+.task{background:#fff8ec;border:1px dashed var(--mango);border-radius:16px;padding:12px 14px}
+.task .h{font-size:13px;color:var(--mango2);font-weight:700}
+.task .goal{font-size:15.5px;margin:2px 0 8px}
+.task .ans{font-size:17px;font-weight:600;margin:4px 0 8px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;padding:6px 14px;font:inherit;font-size:14px;font-weight:600;min-height:40px;cursor:pointer}
+.chip.on{background:var(--pine);border-color:var(--pine);color:#fff}
+/* flashcards */
+.flip{perspective:1100px;cursor:pointer}
+.fc{position:relative;min-height:230px;transition:transform .55s;transform-style:preserve-3d}
+.flip.open .fc{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+.front{background:var(--pine);color:#fff}
+.front .en{font-size:32px;font-weight:700}
+.bk{background:#fff;border:1px solid var(--line);transform:rotateY(180deg)}
+.bk .ar{font-size:26px;font-weight:700}
+.bk .en{color:var(--mute);margin-top:10px;font-size:16px}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:12px}.dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.25)}.dots i.f{background:var(--mango)}
+/* quiz */
+.qbar{height:10px;background:var(--line);border-radius:10px;overflow:hidden;flex:1}.qbar i{display:block;height:100%;background:var(--mint);transition:width .3s}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{border:1px solid var(--line);background:#fff;border-radius:14px;min-height:54px;font:inherit;font-size:17px;font-weight:600;color:var(--ink);cursor:pointer;padding:10px 14px;text-align:start}
+.opt.ok{background:#dff5ea;border-color:var(--mint)}.opt.no{background:#fde4e5;border-color:var(--red)}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px}
+.stat b{display:block;font-size:26px;font-weight:700;line-height:1.15;color:var(--pine);font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--mute)}
+.days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;align-items:end;height:90px;margin-top:6px}
+.days div{background:var(--pine);border-radius:5px 5px 2px 2px}.days div.z{background:var(--line)}
+label.f{display:block;font-size:14px;font-weight:600;margin:12px 0 6px}
+input[type=text],textarea,select{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--pine)}
+textarea.say{direction:ltr;min-height:52px;resize:none;margin-top:8px}
+/* nav */
+nav{position:fixed;bottom:0;inset-inline:0;background:#fff;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:5}
+nav .in{max-width:600px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.tab{background:none;border:0;font:inherit;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:1px;font-size:12px;font-weight:600;padding:6px 0;min-height:56px;cursor:pointer;border-radius:14px}
+.tab svg{width:24px;height:24px}
+.tab.on{color:var(--pine);background:var(--soft)}
+.modal{position:fixed;inset:0;z-index:40;background:rgba(10,30,26,.5);display:none;align-items:flex-end;justify-content:center}
+.modal.on{display:flex}
+.modal .pane{width:100%;max-width:600px;max-height:90vh;overflow-y:auto;background:#fff;border-radius:24px 24px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));animation:in .3s}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14.5px;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+.credit{text-align:center;font-size:12.5px;color:var(--mute);margin:14px 0 4px}
+.credit b{color:var(--pine)}
+.steps{margin:0;padding-inline-start:20px}.steps li{margin:6px 0}
+@media(max-width:370px){.mods{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="spk" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+ <symbol id="slow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></g></symbol>
+ <symbol id="mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></g></symbol>
+ <symbol id="chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+</svg>
+<div class="app">
+  <header class="top">
+    <div class="brand"><div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#2b1700" stroke-width="2.2" stroke-linecap="round"><path d="M3 17h2l3-9h9l2 5h2v4h-2"/><circle cx="8" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div><div><b class="en">Sales English Pro</b><small>إنجليزي المبيعات · تطوير <span class="en">Mr. Moataz Elkady</span></small></div></div>
+    <div class="pill"><svg viewBox="0 0 24 24" fill="#ffb54a"><path d="M12 2s5 4.5 5 10a5 5 0 0 1-10 0c0-2.2 1-3.9 2-5 0 2 1 3 2 3 0-3 1-6 1-8z"/></svg><span id="streak">0</span> يوم</div>
+  </header>
+
+  <section class="view" id="v-home">
+    <div class="hero">
+      <h1 id="hello">صباح الخير يا بطل المبيعات</h1>
+      <p>إنجليزي الشغل الحقيقي: المحلات، الأسعار، التحصيل، التريلات لليمن، والميناء.</p>
+      <svg class="truck" viewBox="0 0 600 210" role="img" aria-label="شاحنة توزيع محمّلة بكراتين العصير">
+        <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f3d35"/><stop offset="1" stop-color="#16564a"/></linearGradient></defs>
+        <circle cx="520" cy="56" r="30" fill="#ffb54a" opacity=".9"/>
+        <path d="M0 120 Q90 86 180 112 T360 104 T600 96 V160 H0Z" fill="#14503f"/>
+        <path d="M0 140 Q120 120 250 136 T600 128 V170 H0Z" fill="#1b5e4b"/>
+        <rect x="0" y="160" width="600" height="50" fill="#0a2c26"/>
+        <g stroke="#ffb54a" stroke-width="5" stroke-dasharray="30 22"><path d="M0 186H600"/></g>
+        <g transform="translate(70 62)">
+          <rect x="0" y="0" width="300" height="96" rx="8" fill="#f6f3ec"/>
+          <g>
+            <rect x="12" y="44" width="44" height="40" rx="4" fill="#ff9f1c"/><rect x="60" y="44" width="44" height="40" rx="4" fill="#ffc35c"/><rect x="108" y="44" width="44" height="40" rx="4" fill="#ff9f1c"/><rect x="156" y="44" width="44" height="40" rx="4" fill="#9bd36a"/><rect x="204" y="44" width="44" height="40" rx="4" fill="#ff9f1c"/><rect x="252" y="44" width="38" height="40" rx="4" fill="#ffc35c"/>
+            <rect x="36" y="8" width="44" height="34" rx="4" fill="#9bd36a"/><rect x="84" y="8" width="44" height="34" rx="4" fill="#ff9f1c"/><rect x="132" y="8" width="44" height="34" rx="4" fill="#ffc35c"/><rect x="180" y="8" width="44" height="34" rx="4" fill="#ff9f1c"/><rect x="228" y="8" width="44" height="34" rx="4" fill="#9bd36a"/>
+            <g fill="#fff" opacity=".9"><path d="M27 54h14l-2 22h-10z"/><path d="M123 54h14l-2 22h-10z"/><path d="M219 54h14l-2 22h-10z"/><path d="M99 16h14l-2 18h-10z"/><path d="M195 16h14l-2 18h-10z"/></g>
+          </g>
+          <rect x="300" y="26" width="92" height="70" rx="10" fill="#ff9f1c"/>
+          <path d="M318 34h40l18 26h-58z" fill="#cfe9f5"/>
+          <rect x="300" y="86" width="100" height="10" rx="4" fill="#e07f00"/>
+          <rect x="384" y="70" width="12" height="8" rx="3" fill="#fff7c2"/>
+          <g fill="#14221f"><circle cx="50" cy="104" r="18"/><circle cx="96" cy="104" r="18"/><circle cx="230" cy="104" r="18"/><circle cx="350" cy="104" r="18"/></g>
+          <g fill="#c9c2b2"><circle cx="50" cy="104" r="7"/><circle cx="96" cy="104" r="7"/><circle cx="230" cy="104" r="7"/><circle cx="350" cy="104" r="7"/></g>
+          <text x="150" y="-8" text-anchor="middle" font-family="IBM Plex Sans Arabic,sans-serif" font-size="15" font-weight="700" fill="#ffb54a">MUSCAT → YEMEN</text>
+        </g>
+        <g stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".45"><path d="M20 90h34M8 112h40M26 134h30"/></g>
+      </svg>
+    </div>
+    <div class="plan" id="plan"></div>
+    <div class="sec">
+      <div class="card">
+        <div class="row between" style="margin-bottom:6px"><span class="mute" style="font-size:13px;font-weight:700">جملة اليوم</span><span class="mute" style="font-size:13px" id="dCat"></span></div>
+        <div class="en" style="font-size:19px;font-weight:600" id="dEn"></div>
+        <div style="margin-top:4px" id="dAr"></div>
+        <div style="color:var(--mango2);font-size:14px" id="dTr"></div>
+        <div class="row" style="margin-top:12px"><button class="btn" id="dSay"><svg><use href="#spk"/></svg>اسمع</button><button class="btn pine wide" id="dGo">تدرّب عليها</button></div>
+      </div>
+      <div class="h2">الأقسام <small id="modNote"></small></div>
+      <div class="mods" id="mods"></div>
+      <p class="credit">برنامج احترافي من تطوير <b class="en">Mr. Moataz Elkady</b></p>
+    </div>
+  </section>
+
+  <section class="view" id="v-talk">
+    <div class="sec">
+      <div class="h2">مواقف حقيقية <small>تدريب محادثة</small></div>
+      <p class="mute" style="margin:-4px 0 12px;font-size:14.5px">الطرف التاني بيتكلم بصوته، وانت ترد بصوتك من مايك التليفون. البرنامج بيقيّم ردك ويوريك الكلام الصح.</p>
+      <div class="rps" id="rps"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-words">
+    <div class="sec">
+      <div class="h2">مصطلحات الشغل <small id="wNote"></small></div>
+      <div class="chips" id="wMode"><button class="chip on" data-m="cards">بطاقات</button><button class="chip" data-m="quiz">اختبار سريع</button><button class="chip" data-m="list">القاموس</button></div>
+      <div id="wBody"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-me">
+    <div class="sec">
+      <div class="h2">تقدّمي</div>
+      <div class="stats" id="stats"></div>
+      <div class="card" style="margin-top:12px"><div class="h2" style="font-size:16px;margin-bottom:4px">نشاط آخر 14 يوم</div><div class="days" id="days"></div></div>
+      <div class="card"><div class="h2" style="font-size:16px">جمل محتاجة مراجعة</div><div id="weak"></div></div>
+      <div class="card">
+        <div class="h2" style="font-size:16px;margin-bottom:0">الإعدادات</div>
+        <label class="f" for="sName">اسمك</label><input type="text" id="sName" maxlength="30" placeholder="اكتب اسمك">
+        <label class="f" for="sRate">سرعة الصوت <span class="mute" id="rateV"></span></label><input type="range" id="sRate" min="0.6" max="1.1" step="0.05">
+        <label class="f" for="sVoice">الصوت الإنجليزي</label><select id="sVoice"></select>
+        <label class="f">ترجمة النطق بالحروف العربية</label><div class="row"><button class="chip" id="sTr"></button></div>
+        <div class="row" style="margin-top:14px"><button class="btn line wide" id="micTest"><svg><use href="#mic"/></svg>اختبر المايك</button><button class="btn line" id="reset">مسح التقدم</button></div>
+      </div>
+      <p class="credit">Sales English Pro · الإصدار 1.0<br>تطوير <b class="en">Mr. Moataz Elkady</b> · التقدم محفوظ على هذا التليفون</p>
+    </div>
+  </section>
+</div>
+
+<nav><div class="in">
+  <button class="tab" data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg>الرئيسية</button>
+  <button class="tab" data-go="talk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg>مواقف</button>
+  <button class="tab" data-go="words"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="14" height="16" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v14"/></svg>مصطلحات</button>
+  <button class="tab" data-go="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>تقدّمي</button>
+  <button class="tab" id="tabMic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>تدريب حر</button>
+</div></nav>
+
+<div class="sheet" id="sheet">
+  <div class="sh"><div class="shtop"><button class="back" id="shBack" aria-label="رجوع"><svg><use href="#chev"/></svg></button><div style="flex:1"><b id="shT"></b><small id="shS"></small></div></div></div>
+  <div class="sbody"><div id="sb"></div></div>
+</div>
+<div class="modal" id="modal"><div class="pane" id="pane"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+/* ================= DATA ================= */
+const IC={shop:'<path d="M3 9l1.5-5h15L21 9M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 13v8h14v-8M10 21v-5h4v5"/>',tag:'<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8zM7.5 7.5h.01"/>',bill:'<path d="M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6M9 11h6M9 15h4"/>',box:'<path d="M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/>',truck:'<path d="M1 6h13v10H1zM14 10h4l3 3v3h-7M5.5 19a1.5 1.5 0 1 0 0-.01M17.5 19a1.5 1.5 0 1 0 0-.01"/>',ship:'<path d="M3 18l2 3h14l2-3M4 18l1-6h14l1 6M8 12V6h8v6M12 2v4"/>',hand:'<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11V4a1.5 1.5 0 0 1 3 0v7M14 11V5.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-3l-2.5-4.5a1.5 1.5 0 0 1 2.6-1.5L8 15"/>',phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.7 2.8-1.8 1.4a16 16 0 0 0 6 6l1.4-1.8 2.8.7a2 2 0 0 1 1.7 2z"/>'};
+const MOD=[
+{k:"visit",t:"زيارة محلات الجملة",d:"تعارف، عرض المنتج، متابعة الرف",ic:"shop",c:"#0f3d35",p:[
+["Good morning. I'm the sales representative from the juice company.","صباح الخير، أنا مندوب المبيعات من شركة العصائر.","جود مورنينج. آيم ذَ سيلز ريبريزِنتاتيف فروم ذَ جوس كامباني"],
+["Can I speak to the purchasing manager, please?","ممكن أكلم مدير المشتريات من فضلك؟","كان آي سبيك تو ذَ بيرتشِسنج مانِجر، بليز؟"],
+["I'd like to show you our new products.","أحب أعرض عليك منتجاتنا الجديدة.","آيد لايك تو شو يو آور نيو برودَكتس"],
+["How is our juice selling this month?","مبيعات عصيرنا عاملة إزاي الشهر ده؟","هاو إز آور جوس سيلينج ذِس مَنث؟"],
+["Do you need to restock any flavors?","محتاج تزوّد أي نكهة؟","دو يو نيد تو ريستوك إني فليفرز؟"],
+["I'll check your shelves and the stock in the store.","هشوف الرفوف والمخزون في المحل.","آيل تشِك يور شِلفز آند ذَ ستوك إن ذَ ستور"],
+["When is the best time to visit you next week?","إيه أنسب وقت أزورك الأسبوع الجاي؟","وِن إز ذَ بِست تايم تو فيزِت يو نِكست ويك؟"],
+["Thank you for your time. See you next week.","شكرًا على وقتك. أشوفك الأسبوع الجاي.","ثانك يو فور يور تايم. سي يو نِكست ويك"]]},
+{k:"price",t:"المنتجات والأسعار",d:"كراتين، نكهات، عروض، تاريخ انتهاء",ic:"tag",c:"#e07f00",p:[
+["This is our instant powder drink. It comes in six flavors.","ده مشروبنا البودرة سريع التحضير، وله ست نكهات.","ذِس إز آور إنستانت باودر درِنك. إت كامز إن سِكس فليفرز"],
+["One carton has twelve packs.","الكرتون فيه اتناشر باكيت.","وان كارتون هاز تويلف باكس"],
+["The wholesale price is eight rials per carton.","سعر الجملة تمانية ريال للكرتون.","ذَ هولسيل برايس إز إيت ريالز بير كارتون"],
+["The best sellers are orange and mango.","الأكتر مبيعًا البرتقال والمانجو.","ذَ بِست سِلَرز آر أورِنج آند مانجو"],
+["We have a special offer: buy ten cartons, get one free.","عندنا عرض خاص: اشتري عشرة كراتين وخد واحد مجانًا.","وي هاف أ سبِشل أوفر: باي تِن كارتونز، جِت وان فري"],
+["The expiry date is in eighteen months.","تاريخ الانتهاء بعد تمنتاشر شهر.","ذِ إكسبايري ديت إز إن إيتين مَنثس"],
+["This price includes delivery to your store.","السعر ده شامل التوصيل لمحلك.","ذِس برايس إنكلودز ديليفري تو يور ستور"],
+["It's perfect for Ramadan and for guests.","ممتاز لرمضان وللضيافة.","إتس بيرفِكت فور رمضان آند فور جِستس"]]},
+{k:"pay",t:"الطلبات والفواتير والتحصيل",d:"طلب، فاتورة، آجل، كاش، رصيد",ic:"bill",c:"#2f6f5e",p:[
+["How many cartons would you like to order?","كام كرتون تحب تطلب؟","هاو ميني كارتونز وُد يو لايك تو أوردر؟"],
+["Let me write the order and confirm it with you.","خليني أكتب الطلب وأأكده معاك.","لِت مي رايت ذِ أوردر آند كونفيرم إت ويذ يو"],
+["Here is your invoice. Please check it and sign.","دي فاتورتك. راجعها ووقّع من فضلك.","هير إز يور إنفويس. بليز تشِك إت آند ساين"],
+["Will you pay cash or on credit?","هتدفع كاش ولا آجل؟","ويل يو باي كاش أور أون كريديت؟"],
+["The payment is due in thirty days.","ميعاد الدفع بعد تلاتين يوم.","ذَ بيمِنت إز ديو إن ثيرتي ديز"],
+["You have an outstanding balance of two hundred rials.","عليك رصيد مستحق ميتين ريال.","يو هاف آن آوتستاندِنج بالانس أوف تو هاندرِد ريالز"],
+["Can you pay by bank transfer or cheque?","ممكن تدفع بتحويل بنكي أو شيك؟","كان يو باي باي بانك ترانسفر أور تشِك؟"],
+["I'll send you the receipt on WhatsApp.","هبعتلك الإيصال على الواتساب.","آيل سِند يو ذَ ريسيت أون واتس آب"]]},
+{k:"deliv",t:"التوصيل والمخزن",d:"تحميل، تنزيل، طبليات، مخزون",ic:"box",c:"#8a5a1c",p:[
+["The delivery will arrive tomorrow morning.","التوصيل هيوصل بكرة الصبح.","ذَ ديليفري ويل أرايف تومورو مورنينج"],
+["Sorry, mango is out of stock this week.","آسف، المانجو خلصان الأسبوع ده.","سوري، مانجو إز آوت أوف ستوك ذِس ويك"],
+["Please load the pallets onto the truck.","من فضلك حمّل الطبليات على الشاحنة.","بليز لود ذَ باليتس أونتو ذَ تراك"],
+["We need to unload two hundred cartons here.","محتاجين ننزّل ميتين كرتون هنا.","وي نيد تو أنلود تو هاندرِد كارتونز هير"],
+["Please count the cartons before you sign.","عُد الكراتين قبل ما توقّع من فضلك.","بليز كاونت ذَ كارتونز بيفور يو ساين"],
+["Keep the boxes in a cool, dry place.","خلّي الكراتين في مكان بارد وناشف.","كيب ذَ بوكسِز إن أ كول، دراي بليس"],
+["The warehouse opens at six in the morning.","المخزن بيفتح الساعة ستة الصبح.","ذَ وير هاوس أوبِنز آت سِكس إن ذَ مورنينج"],
+["Is there space for the truck to park?","في مكان الشاحنة تركن فيه؟","إز ذير سبيس فور ذَ تراك تو بارك؟"]]},
+{k:"yemen",t:"الشحن بالتريلا لليمن",d:"مستندات، حدود، جمارك، أوزان",ic:"truck",c:"#b5452c",p:[
+["The trailer is leaving for Yemen tonight.","التريلا طالعة على اليمن الليلة.","ذَ تريلَر إز ليفِنج فور يِمِن تونايت"],
+["Do you have all the shipping documents?","معاك كل مستندات الشحن؟","دو يو هاف أول ذَ شيبِنج دوكيومِنتس؟"],
+["Here is the invoice, the packing list and the certificate of origin.","دي الفاتورة وقائمة التعبئة وشهادة المنشأ.","هير إز ذِ إنفويس، ذَ باكِنج لِست آند ذَ سيرتيفيكِت أوف أوريجِن"],
+["How long does customs clearance take at the border?","التخليص الجمركي بياخد قد إيه على الحدود؟","هاو لونج دَز كاستَمز كليرانس تيك آت ذَ بوردَر؟"],
+["The total weight is twenty-five tons.","الوزن الإجمالي خمسة وعشرين طن.","ذَ توتال ويت إز توينتي فايف تانز"],
+["Please call me when you cross the border.","كلّمني لما تعدّي الحدود من فضلك.","بليز كول مي وِن يو كروس ذَ بوردَر"],
+["The truck was delayed at the checkpoint.","الشاحنة اتأخرت عند نقطة التفتيش.","ذَ تراك واز ديليد آت ذَ تشِك بوينت"],
+["We are bringing goods back from Yemen on the return trip.","هنرجع ببضاعة من اليمن في رحلة الرجوع.","وي آر برينجِنج جودز باك فروم يِمِن أون ذَ ريتيرن ترِب"]]},
+{k:"port",t:"في الميناء",d:"حاويات، بوليصة، تخليص، تفتيش",ic:"ship",c:"#1d5c8a",p:[
+["Our container arrived at the port yesterday.","الحاوية بتاعتنا وصلت الميناء امبارح.","آور كونتينَر أرايفد آت ذَ بورت يِستِرداي"],
+["What is the container number?","رقم الحاوية كام؟","وات إز ذَ كونتينَر نامبَر؟"],
+["I need the bill of lading and the delivery order.","محتاج بوليصة الشحن وإذن التسليم.","آي نيد ذَ بِل أوف ليدِنج آند ذَ ديليفري أوردَر"],
+["Our clearing agent is finishing the paperwork.","المخلّص الجمركي بيخلّص الورق.","آور كليرِنج إيجِنت إز فينيشِنج ذَ بيبَر ويرك"],
+["The goods are waiting for inspection.","البضاعة مستنية التفتيش.","ذَ جودز آر ويتِنج فور إنسبِكشن"],
+["We must collect it today to avoid demurrage charges.","لازم نستلمها النهارده عشان نتجنب رسوم التأخير.","وي مَست كولِكت إت توداي تو أفويد ديمَرِدج تشارجِز"],
+["Where can I get the gate pass?","منين آخد تصريح البوابة؟","وير كان آي جِت ذَ جيت باس؟"],
+["How much are the port fees?","رسوم الميناء كام؟","هاو ماتش آر ذَ بورت فيز؟"]]},
+{k:"deal",t:"التفاوض والشكاوى",d:"خصومات، منافسين، بضاعة تالفة",ic:"hand",c:"#6b4fa0",p:[
+["I understand the price is important for you.","فاهم إن السعر مهم بالنسبالك.","آي أندَرستاند ذَ برايس إز إمبورتَنت فور يو"],
+["If you order fifty cartons, I can give you a five percent discount.","لو طلبت خمسين كرتون، أقدر أديك خصم خمسة في المية.","إف يو أوردَر فِفتي كارتونز، آي كان جِف يو أ فايف بيرسِنت دِسكاونت"],
+["This is our best price.","ده أحسن سعر عندنا.","ذِس إز آور بِست برايس"],
+["Our quality is better than the competition.","جودتنا أحسن من المنافسين.","آور كواليتي إز بِتَر ذان ذَ كومبِتيشن"],
+["I'm sorry some cartons were damaged.","آسف إن في كراتين وصلت تالفة.","آيم سوري سام كارتونز وير دامِدجد"],
+["We will replace them on the next delivery.","هنغيّرها في التوصيلة الجاية.","وي ويل ريبليس ذِم أون ذَ نِكست ديليفري"],
+["Let me check with my manager and call you back.","خليني أراجع المدير وأرجعلك.","لِت مي تشِك ويذ ماي مانِجَر آند كول يو باك"],
+["Do we have a deal?","اتفقنا؟","دو وي هاف أ ديل؟"]]},
+{k:"call",t:"التليفون والواتساب",d:"تأكيد طلبات، مواعيد، لوكيشن",ic:"phone",c:"#2d7d46",p:[
+["Hello, this is the sales rep from the juice company.","ألو، معاك مندوب المبيعات من شركة العصائر.","هالو، ذِس إز ذَ سيلز رِب فروم ذَ جوس كامباني"],
+["Is it a good time to talk?","الوقت مناسب نتكلم؟","إز إت أ جود تايم تو توك؟"],
+["I'm calling to confirm your order.","بتصل أأكد طلبك.","آيم كولِنج تو كونفيرم يور أوردَر"],
+["Could you send me your location on WhatsApp?","ممكن تبعتلي اللوكيشن على الواتساب؟","كُد يو سِند مي يور لوكيشن أون واتس آب؟"],
+["I'm on my way. I'll be there in twenty minutes.","أنا في الطريق، هوصل خلال عشرين دقيقة.","آيم أون ماي واي. آيل بي ذير إن توينتي مِنِتس"],
+["Sorry, I missed your call.","آسف، مكالمتك فاتتني.","سوري، آي مِسْت يور كول"],
+["Please send me a photo of the shelf.","ابعتلي صورة للرف من فضلك.","بليز سِند مي أ فوتو أوف ذَ شِلف"],
+["Have a good day. Bye.","يومك سعيد. مع السلامة.","هاف أ جود داي. باي"]]}];
+MOD.forEach((m,mi)=>m.p=m.p.map((r,i)=>({id:m.k+"_"+i,en:r[0],ar:r[1],tr:r[2],m:mi})));
+const ALLP=MOD.flatMap(m=>m.p);
+const W=[["sales representative","مندوب مبيعات","I'm the sales representative for this area."],["wholesale","بالجملة","We sell wholesale to big stores."],["retail","بالتجزئة","The retail price is higher."],["customer","عميل","Our customer wants more mango."],["supplier","مورّد","We are the main supplier in the area."],["carton","كرتون","One carton has twelve packs."],["pack","باكيت","Each pack makes one liter."],["sachet","ظرف صغير","Pour one sachet into water."],["flavor","نكهة","Orange is the most popular flavor."],["instant powder","بودرة سريعة التحضير","Instant powder drinks are easy to make."],["price list","قائمة الأسعار","Here is our new price list."],["discount","خصم","I can give you a small discount."],["promotion","عرض ترويجي","The promotion ends this month."],["expiry date","تاريخ الانتهاء","Check the expiry date on the box."],["order","طلب","I'll confirm your order today."],["invoice","فاتورة","Please sign the invoice."],["receipt","إيصال","Here is your receipt."],["on credit","بالآجل","He buys on credit for thirty days."],["cash","كاش","He pays cash on delivery."],["cheque","شيك","Can you pay by cheque?"],["bank transfer","تحويل بنكي","I received the bank transfer."],["balance","رصيد","Your balance is two hundred rials."],["due date","تاريخ الاستحقاق","The due date is next Monday."],["stock","مخزون","How much stock do you have?"],["out of stock","خلصان / غير متوفر","Mango is out of stock."],["warehouse","مخزن","The goods are in the warehouse."],["delivery","توصيل","Delivery is free in Muscat."],["load","يحمّل","Load the truck at six."],["unload","ينزّل","Unload the cartons here."],["pallet","طبلية","One pallet holds sixty cartons."],["truck","شاحنة","The truck is full."],["trailer","تريلا","The trailer goes to Yemen."],["driver","سائق","The driver has the documents."],["border","الحدود","We crossed the border at night."],["customs","الجمارك","Customs checked the trailer."],["customs clearance","تخليص جمركي","Customs clearance took two hours."],["checkpoint","نقطة تفتيش","Stop at the checkpoint."],["documents","مستندات","Keep the documents in the truck."],["packing list","قائمة التعبئة","The packing list shows every carton."],["certificate of origin","شهادة المنشأ","Customs need the certificate of origin."],["port","ميناء","The ship is at the port."],["container","حاوية","The container is forty feet."],["bill of lading","بوليصة الشحن","Bring the bill of lading."],["clearing agent","مخلّص جمركي","Call the clearing agent."],["inspection","تفتيش","The inspection is finished."],["demurrage","غرامة تأخير الحاوية","We paid demurrage for three days."],["gate pass","تصريح البوابة","You need a gate pass to enter."],["shipment","شحنة","The shipment arrives on Sunday."],["weight","وزن","What is the total weight?"],["sales target","هدف المبيعات","I reached my sales target."],["commission","عمولة","I get a commission on every sale."],["damaged","تالف","Two cartons are damaged."],["return","مرتجع","We will take the returns tomorrow."],["deal","صفقة / اتفاق","We have a deal."],["competitor","منافس","Our competitor lowered his price."],["follow up","يتابع","I'll follow up next week."]].map((r,i)=>({id:"w"+i,en:r[0],ar:r[1],ex:r[2]}));
+const RP=[
+{k:"store",t:"أول زيارة لمحل جملة كبير",d:"تعرض المنتج وتقفل أول طلب",ic:"shop",c:"#0f3d35",who:"مدير المشتريات",l:[
+["Good morning. How can I help you?","صباح الخير، أقدر أساعدك في إيه؟","Good morning. I'm the sales representative from the juice company.","عرّف نفسك"],
+["Okay. What products do you have?","تمام، عندك منتجات إيه؟","We have instant powder drinks in six flavors.","قول إن عندكم مشروبات بودرة بست نكهات"],
+["What is your price?","السعر كام؟","The wholesale price is eight rials per carton.","قول سعر الجملة 8 ريال للكرتون"],
+["Hmm, that's a bit expensive.","هممم، غالي شوية.","If you order fifty cartons, I can give you a five percent discount.","اعرض خصم 5% على 50 كرتون"],
+["Alright. Send me fifty cartons.","ماشي، ابعتلي خمسين كرتون.","Thank you. The delivery will arrive tomorrow morning.","اشكره وقول التوصيل بكرة الصبح"]]},
+{k:"collect",t:"تحصيل فلوس من عميل",d:"رصيد مستحق وطريقة الدفع",ic:"bill",c:"#2f6f5e",who:"صاحب المحل",l:[
+["Hi! Are you here for the payment?","أهلًا، جاي عشان الفلوس؟","Yes. You have an outstanding balance of two hundred rials.","قول إن عليه رصيد 200 ريال"],
+["I can pay half today.","أقدر أدفع النص النهارده.","No problem. Can you pay the rest by bank transfer?","وافق واطلب الباقي بتحويل بنكي"],
+["Yes, next week.","أيوه، الأسبوع الجاي.","Great. I'll send you the receipt on WhatsApp.","قول هتبعتله الإيصال على الواتساب"]]},
+{k:"complain",t:"عميل زعلان من بضاعة تالفة",d:"اعتذار وحل محترف",ic:"hand",c:"#6b4fa0",who:"عميل غاضب",l:[
+["Some of your cartons arrived damaged!","في كراتين من عندكم وصلت تالفة!","I'm sorry some cartons were damaged.","اعتذر"],
+["I need a solution today.","عايز حل النهارده.","We will replace them on the next delivery.","قول هتغيّروها في التوصيلة الجاية"],
+["And I want a discount too.","وعايز خصم كمان.","Let me check with my manager and call you back.","قول هتراجع المدير وترجعله"]]},
+{k:"driver",t:"مع سائق التريلا لليمن",d:"مستندات، وزن، تواصل على الطريق",ic:"truck",c:"#b5452c",who:"سائق التريلا",l:[
+["I'm ready to leave. Where are the documents?","أنا جاهز أتحرك. فين المستندات؟","Here is the invoice, the packing list and the certificate of origin.","اديله الفاتورة وقائمة التعبئة وشهادة المنشأ"],
+["What is the total weight?","الوزن الإجمالي كام؟","The total weight is twenty-five tons.","قول 25 طن"],
+["Okay. I'll leave tonight.","تمام، هتحرك الليلة.","Please call me when you cross the border.","اطلب منه يكلمك لما يعدّي الحدود"],
+["Should I bring anything back?","أرجّع معايا حاجة؟","Yes, we are bringing goods back from Yemen on the return trip.","قول أيوه في بضاعة راجعة من اليمن"]]},
+{k:"port",t:"استلام حاوية من الميناء",d:"أوراق، تفتيش، تصريح بوابة",ic:"ship",c:"#1d5c8a",who:"موظف الميناء",l:[
+["Good morning. How can I help you?","صباح الخير، أخدمك إزاي؟","Our container arrived at the port yesterday.","قول إن الحاوية وصلت امبارح"],
+["Do you have the documents?","معاك الأوراق؟","I have the bill of lading and the delivery order.","قول معاك البوليصة وإذن التسليم"],
+["The goods need inspection first.","البضاعة محتاجة تفتيش الأول.","We must collect it today to avoid demurrage charges.","قول لازم تستلمها النهارده عشان رسوم التأخير"],
+["Okay. Get the gate pass from office three.","تمام، خد تصريح البوابة من مكتب تلاتة.","Thank you. How much are the port fees?","اشكره واسأل عن رسوم الميناء"]]},
+{k:"phone",t:"تأكيد طلب بالتليفون",d:"مكالمة سريعة ومواعيد",ic:"phone",c:"#2d7d46",who:"عميل على التليفون",l:[
+["Hello?","ألو؟","Hello, this is the sales rep from the juice company.","عرّف نفسك"],
+["Yes, go ahead.","أيوه، اتفضل.","I'm calling to confirm your order.","قول إنك بتأكد الطلب"],
+["Yes, thirty cartons of orange.","أيوه، تلاتين كرتون برتقال.","Could you send me your location on WhatsApp?","اطلب اللوكيشن على الواتساب"],
+["Sure. When will you come?","أكيد. هتيجي إمتى؟","I'm on my way. I'll be there in twenty minutes.","قول إنك في الطريق وهتوصل خلال 20 دقيقة"]]}];
+
+/* ================= STATE ================= */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const ymd=d=>d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+const today=()=>ymd(new Date());
+const FRESH=()=>({name:"",rate:.9,voice:"",tr:true,best:{},att:0,sum:0,box:{},due:{},days:{},dd:{},rp:{},quiz:0,qok:0});
+let S=null;try{S=JSON.parse(localStorage.getItem("sales_en_pro1"))}catch(e){}
+S=Object.assign(FRESH(),S||{});
+const save=()=>{try{localStorage.setItem("sales_en_pro1",JSON.stringify(S))}catch(e){}};
+const dd=()=>S.dd[today()]||(S.dd[today()]={p:0,r:0,w:0});
+const bump=k=>{S.days[today()]=(S.days[today()]||0)+1;if(k)dd()[k]++;save();head()};
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2800)};
+function openModal(h){$("pane").innerHTML=h;$("modal").classList.add("on");$("pane").querySelectorAll("[data-close]").forEach(b=>b.onclick=closeModal)}
+function closeModal(){$("modal").classList.remove("on")}
+$("modal").onclick=e=>{if(e.target===$("modal"))closeModal()};
+
+/* ================= VOICE OUT ================= */
+let VOICES=[];
+function loadVoices(){try{VOICES=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang));fillVoices()}catch(e){}}
+try{speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
+loadVoices();
+function pickVoice(){if(!VOICES.length)return null;return VOICES.find(v=>v.name===S.voice)||VOICES.find(v=>/en[-_]US/i.test(v.lang)&&/Google|Natural|Enhanced|Premium|Samantha/i.test(v.name))||VOICES.find(v=>/en[-_](US|GB)/i.test(v.lang))||VOICES[0]}
+function speak(text,slow,onend){try{const u=new SpeechSynthesisUtterance(text);u.lang="en-US";const v=pickVoice();if(v){u.voice=v;u.lang=v.lang}u.rate=slow?Math.max(.5,S.rate*.72):S.rate;if(onend)u.onend=u.onerror=onend;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast("الصوت مش متاح على الجهاز ده");if(onend)onend()}}
+
+/* ================= PHONE MIC (Web Speech API) ================= */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let rec=null,recBtn=null;
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
+function micHelp(kind){if(kind==="nosr"&&IOS)kind="ios";const map={
+ ios:"<p>على الآيفون، المعاينة اللي جوّه التطبيقات (Claude أو واتساب) ما بتسمحش للصفحة تفتح المايك.</p><ol class='steps'><li>البرنامج معمول أساسًا للأندرويد على <b>Chrome</b>، وهناك المايك بيشتغل مباشرة.</li><li>على الآيفون: اضغط <b>Aa</b> واكتب الجملة، أو استخدم زرار المايك اللي في الكيبورد عشان تملي الجملة، وبعدين اضغط Enter عشان تتقيّم.</li></ol>",
+ nosr:"<p>المتصفح ده ما بيدعمش التعرّف على الصوت.</p><ol class='steps'><li>افتح الملف في <b>Google Chrome</b>.</li><li>لو اتفتح من واتساب في متصفح تاني: اضغط ⋮ ثم <b>فتح في Chrome</b>.</li></ol>",
+ denied:"<p>المايك مقفول للصفحة دي.</p><ol class='steps'><li>اضغط على علامة القفل أو ⓘ جنب العنوان فوق في Chrome.</li><li>ادخل على <b>الأذونات</b> ← <b>الميكروفون</b> ← <b>سماح</b>.</li><li>ارجع للصفحة واضغط زرار المايك تاني.</li><li>لو لسه مش شغال: احفظ الملف في التليفون وافتحه من تطبيق <b>الملفات</b> بـ Chrome.</li></ol>",
+ net:"<p>التعرّف على الصوت في Chrome محتاج إنترنت. اتأكد إن النت شغال وجرّب تاني.</p>"}[kind];
+ openModal('<div class="h2">تشغيل المايك</div>'+map+'<p class="mute" style="font-size:14px">لحد ما المايك يشتغل، تقدر تكتب الجملة في الخانة وتضغط «قيّم».</p><button class="btn pine" data-close style="width:100%">تمام</button>')}
+function stopRec(){try{rec&&rec.stop()}catch(e){}}
+function listen(btn,onPartial,onDone){
+  if(rec){stopRec();return}
+  if(!SR){micHelp("nosr");return}
+  try{speechSynthesis.cancel()}catch(e){}
+  const r=new SR();rec=r;recBtn=btn;r.lang="en-US";r.interimResults=true;r.maxAlternatives=4;r.continuous=false;
+  let finals=[],shown="",err=null;
+  r.onstart=()=>btn.classList.add("on");
+  r.onresult=e=>{let txt="";finals=[];for(let i=0;i<e.results.length;i++){txt+=e.results[i][0].transcript;if(e.results[i].isFinal){for(let a=0;a<e.results[i].length;a++)finals.push(e.results[i][a].transcript)}}shown=txt;onPartial&&onPartial(txt)};
+  r.onerror=e=>{err=e.error;if(e.error==="not-allowed"||e.error==="service-not-allowed")micHelp("denied");else if(e.error==="network")micHelp("net");else if(e.error==="no-speech")toast("ما سمعتش صوت، قرّب التليفون واتكلم بوضوح");else if(e.error!=="aborted")toast("حصلت مشكلة في المايك، جرّب تاني")};
+  r.onend=()=>{btn.classList.remove("on");rec=null;recBtn=null;const alts=finals.length?finals:(shown?[shown]:[]);if(alts.length)onDone(alts)};
+  try{r.start()}catch(e){rec=null;btn.classList.remove("on");toast("المايك مش جاهز، جرّب تاني")}
+}
+
+/* ================= SCORING ================= */
+const ONES=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"],TENS=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+function n2w(n){n=+n;if(n<20)return ONES[n];if(n<100)return TENS[Math.floor(n/10)]+(n%10?" "+ONES[n%10]:"");if(n<1000)return ONES[Math.floor(n/100)]+" hundred"+(n%100?" "+n2w(n%100):"");if(n<10000)return n2w(Math.floor(n/1000))+" thousand"+(n%1000?" "+n2w(n%1000):"");return String(n)}
+const CONTR={"i'm":"i am","i'll":"i will","i'd":"i would","it's":"it is","that's":"that is","we're":"we are","you're":"you are","they're":"they are","don't":"do not","doesn't":"does not","can't":"cannot","won't":"will not","isn't":"is not","let's":"let us","what's":"what is","he's":"he is","she's":"she is","there's":"there is"};
+const SYN={riyals:"rials",riyal:"rial",reals:"rials",real:"rial",whatsapp:"whatsapp","okay":"ok","colour":"color","flavours":"flavors","flavour":"flavor","check":"cheque","cheque":"cheque"};
+function toks(s){s=String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/(\d+)\s*%/g,"$1 percent").replace(/what's app|whats app/g,"whatsapp").replace(/\d+/g,m=>" "+n2w(m)+" ").replace(/-/g," ");
+  return s.replace(/[^a-z' ]+/g," ").split(/\s+/).filter(Boolean).flatMap(w=>(CONTR[w]||w).split(" ")).map(w=>w.replace(/'/g,"")).map(w=>SYN[w]||w)}
+function grade(target,alts){let best=null;for(const said of alts){const a=toks(target),b=toks(said),n=a.length,m=b.length;const dp=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)dp[i][j]=a[i]===b[j]?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
+  const hit=new Array(n).fill(false);let i=0,j=0;while(i<n&&j<m){if(a[i]===b[j]){hit[i]=true;i++;j++}else if(dp[i+1][j]>=dp[i][j+1])i++;else j++}
+  const pct=n?Math.round(dp[0][0]/n*100):0;if(!best||pct>best.pct){let k=0;const html=target.split(/\s+/).map(w=>{const c=toks(w).length;const ok=c===0||hit.slice(k,k+c).every(Boolean);k+=c;return '<span class="w '+(ok?"ok":"no")+'">'+esc(w)+"</span>"}).join(" ");best={pct,html,said}}}
+  return best||{pct:0,html:esc(target),said:""}}
+const cls=p=>p>=85?"g":p>=60?"y":"r";
+const verdict=p=>p>=95?"ممتاز! نطق واضح زي المحترفين.":p>=85?"جميل جدًا! كلامك مفهوم.":p>=60?"كويس، ركّز على الكلمات الحمرا وعيد.":"اسمع الجملة ببطء وقولها جزء جزء.";
+
+/* ================= ROUTER ================= */
+const VIEWS=["home","talk","words","me"];
+function go(v){if(!VIEWS.includes(v))v="home";document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+v));document.querySelectorAll(".tab[data-go]").forEach(t=>t.classList.toggle("on",t.dataset.go===v));try{if(location.hash!=="#"+v)history.replaceState(null,"","#"+v)}catch(e){}window.scrollTo(0,0);({home:renderHome,talk:renderTalk,words:renderWords,me:renderMe})[v]()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go)});
+window.addEventListener("hashchange",()=>{let h="";try{h=location.hash.slice(1)}catch(e){}go(h)});
+
+/* ================= HOME ================= */
+function streak(){let d=new Date(),n=0;if(!S.days[ymd(d)])d.setDate(d.getDate()-1);while(S.days[ymd(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function head(){$("streak").textContent=streak()}
+const dayIdx=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+const modProg=m=>m.p.filter(p=>(S.best[p.id]||0)>=85).length;
+function renderHome(){const h=new Date().getHours();$("hello").textContent=(h<12?"صباح الخير":"مساء الخير")+(S.name?" يا "+S.name:" يا بطل المبيعات");
+  const t=dd(),items=[["p",8,"جمل نطق","speakDay"],["r",1,"موقف محادثة","talk"],["w",10,"مصطلحات","words"]];
+  $("plan").innerHTML=items.map(x=>{const v=Math.min(t[x[0]],x[1]);return '<button class="pl'+(v>=x[1]?" done":"")+'" data-act="'+x[3]+'"><b>'+v+"/"+x[1]+"</b><span>"+x[2]+'</span><div class="bar"><i style="width:'+(v/x[1]*100)+'%"></i></div></button>'}).join("");
+  $("plan").querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{const a=b.dataset.act;if(a==="speakDay"){const m=MOD.find(m=>modProg(m)<m.p.length)||MOD[0];openMod(m)}else go(a)});
+  const p=ALLP[dayIdx()%ALLP.length];$("dEn").textContent=p.en;$("dAr").textContent=p.ar;$("dTr").textContent=S.tr?p.tr:"";$("dCat").textContent=MOD[p.m].t;
+  $("dSay").onclick=()=>speak(p.en);$("dGo").onclick=()=>openMod(MOD[p.m],p.id);
+  const done=MOD.reduce((a,m)=>a+modProg(m),0);$("modNote").textContent=done+" / "+ALLP.length+" جملة متقنة";
+  $("mods").innerHTML=MOD.map((m,i)=>'<button class="mod" data-m="'+i+'"><div class="ic" style="background:'+m.c+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+IC[m.ic]+"</svg></div><b>"+esc(m.t)+"</b><span>"+esc(m.d)+'</span><div class="bar"><i style="width:'+(modProg(m)/m.p.length*100)+'%"></i></div></button>').join("");
+  $("mods").querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>openMod(MOD[+b.dataset.m]))}
+
+/* ================= SHEET ================= */
+function openSheet(t,s,html){$("shT").textContent=t;$("shS").textContent=s;$("sb").innerHTML=html;$("sheet").classList.add("on");document.body.style.overflow="hidden";$("sb").parentElement.scrollTop=0}
+function closeSheet(){stopRec();try{speechSynthesis.cancel()}catch(e){}$("sheet").classList.remove("on");document.body.style.overflow="";const v=document.querySelector(".view.on");if(v)go(v.id.slice(2))}
+$("shBack").onclick=closeSheet;
+
+/* phrase card */
+function phraseHTML(p){const b=S.best[p.id];return '<div class="ph" id="c_'+p.id+'"><div class="e en">'+esc(p.en)+'</div><div class="a">'+esc(p.ar)+"</div>"+(S.tr?'<div class="t">'+esc(p.tr)+"</div>":"")+'<div class="acts"><button class="ic" data-say aria-label="اسمع"><svg><use href="#spk"/></svg></button><button class="ic" data-slow aria-label="ببطء"><svg><use href="#slow"/></svg></button><button class="ic mic" data-mic aria-label="اتكلم"><svg><use href="#mic"/></svg></button><button class="ic" data-kb aria-label="اكتب" style="font-weight:700;font-size:13px">Aa</button><span class="badge'+(b!=null?" "+cls(b):"")+'">'+(b!=null?b+"%":"جديدة")+'</span></div><textarea class="say" rows="1" placeholder="Type what you said…" hidden></textarea><div class="heard"></div></div>'}
+function wirePhrase(el,p,onScore){const heard=el.querySelector(".heard"),ta=el.querySelector("textarea"),badge=el.querySelector(".badge");
+  const show=(g)=>{heard.classList.add("on");heard.innerHTML='<div class="row between"><span class="lbl">'+esc(verdict(g.pct))+'</span><b class="badge '+cls(g.pct)+'" style="margin:0">'+g.pct+'%</b></div><div class="en" style="margin-top:6px;font-size:16.5px">'+g.html+'</div>'+(g.said?'<div class="lbl en" style="margin-top:6px">You said: '+esc(g.said)+"</div>":"");S.att++;S.sum+=g.pct;S.best[p.id]=Math.max(S.best[p.id]||0,g.pct);bump("p");badge.className="badge "+cls(S.best[p.id]);badge.textContent=S.best[p.id]+"%";onScore&&onScore(g)};
+  el.querySelector("[data-say]").onclick=()=>speak(p.en);el.querySelector("[data-slow]").onclick=()=>speak(p.en,true);
+  el.querySelector("[data-mic]").onclick=e=>listen(e.currentTarget,t=>{heard.classList.add("on");heard.innerHTML='<span class="lbl">بسمعك…</span><div class="en">'+esc(t)+"</div>"},alts=>show(grade(p.en,alts)));
+  el.querySelector("[data-kb]").onclick=()=>{ta.hidden=!ta.hidden;if(!ta.hidden)ta.focus()};
+  ta.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();if(ta.value.trim())show(grade(p.en,[ta.value]))}}}
+function openMod(m,focus){openSheet(m.t,m.d+" · "+m.p.length+" جمل",'<p class="mute" style="margin:0 0 12px;font-size:14px">اسمع الجملة، اضغط المايك وقولها، والبرنامج يقيّمك. الكلمات الحمرا محتاجة تعيدها.</p>'+m.p.map(phraseHTML).join("")+'<button class="btn pine" id="modQuiz" style="width:100%;margin-top:6px">اختبرني في القسم ده</button>');
+  m.p.forEach(p=>wirePhrase($("c_"+p.id),p));$("modQuiz").onclick=()=>phraseQuiz(m);
+  if(focus){const el=$("c_"+focus);if(el){el.style.borderColor="var(--mango)";setTimeout(()=>el.scrollIntoView({block:"center"}),50)}}}
+function phraseQuiz(m){const qs=shuf(m.p).slice(0,6);let i=0,ok=0;
+  const draw=()=>{if(i>=qs.length){S.quiz++;S.qok+=ok;save();$("sb").innerHTML='<div class="card" style="text-align:center"><div style="font-size:52px;font-weight:700;color:var(--pine)">'+ok+"/"+qs.length+'</div><p>'+(ok>=5?"ممتاز، إنت جاهز للشغل!":ok>=3?"كويس، راجع الجمل اللي غلطت فيها.":"ارجع للقسم واسمع الجمل تاني.")+'</p><div class="row"><button class="btn line wide" id="qb">رجوع للقسم</button><button class="btn pine wide" id="qa">مرة تانية</button></div></div>';$("qb").onclick=()=>openMod(m);$("qa").onclick=()=>phraseQuiz(m);return}
+    const q=qs[i],opts=shuf([q,...shuf(ALLP.filter(x=>x!==q)).slice(0,3)]);
+    $("sb").innerHTML='<div class="row" style="margin-bottom:12px"><div class="qbar"><i style="width:'+(i/qs.length*100)+'%"></i></div><span class="mute en">'+(i+1)+"/"+qs.length+'</span></div><div class="card"><div class="mute" style="font-size:13px;font-weight:700">إزاي تقول بالإنجليزي:</div><div style="font-size:19px;font-weight:600;margin-top:4px">'+esc(q.ar)+'</div></div><div class="opts">'+opts.map(o=>'<button class="opt en" data-id="'+o.id+'">'+esc(o.en)+"</button>").join("")+"</div>";
+    $("sb").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if($("sb").dataset.lock==="1")return;$("sb").dataset.lock="1";const r=b.dataset.id===q.id;b.classList.add(r?"ok":"no");if(!r)$("sb").querySelector('[data-id="'+q.id+'"]').classList.add("ok");if(r)ok++;speak(q.en);setTimeout(()=>{$("sb").dataset.lock="0";i++;draw()},1400)})};
+  $("sb").dataset.lock="0";$("shS").textContent="اختبار · "+m.t;draw()}
+
+/* ================= ROLE-PLAY ================= */
+function renderTalk(){$("rps").innerHTML=RP.map((r,i)=>'<button class="rp" data-r="'+i+'"><div class="ic2" style="background:'+r.c+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+IC[r.ic]+"</svg></div><div><b>"+esc(r.t)+"</b><span>"+esc(r.d)+" · "+r.l.length+' ردود</span></div><span class="sc">'+(S.rp[r.k]!=null?S.rp[r.k]+"%":"")+'</span><svg width="18" height="18" style="transform:scaleX(-1);color:var(--mute);flex:none"><use href="#chev"/></svg></button>').join("");
+  $("rps").querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>openRP(RP[+b.dataset.r]))}
+function openRP(r){let i=0,scores=[];openSheet(r.t,"الطرف التاني: "+r.who,'<div class="chips" style="padding-bottom:12px"><button class="chip on" id="mEasy">سهل: الرد ظاهر</button><button class="chip" id="mHard">تحدّي: الرد مخفي</button></div><div class="chat" id="chat"></div>');
+  let hard=false;$("mEasy").onclick=()=>{hard=false;$("mEasy").classList.add("on");$("mHard").classList.remove("on");restart()};$("mHard").onclick=()=>{hard=true;$("mHard").classList.add("on");$("mEasy").classList.remove("on");restart()};
+  const chat=()=>$("chat");
+  const them=(en,ar)=>{const d=document.createElement("div");d.className="bub them";d.innerHTML='<div class="en">'+esc(en)+'</div><div class="tr">'+esc(ar)+'</div>';const b=document.createElement("button");b.className="ic";b.style.cssText="width:36px;height:36px;margin-top:6px";b.innerHTML='<svg><use href="#spk"/></svg>';b.setAttribute("aria-label","اسمع");b.onclick=()=>speak(en);d.appendChild(b);chat().appendChild(d)};
+  const step=()=>{const old=$("task");if(old)old.remove();if(i>=r.l.length){finish();return}const L=r.l[i];them(L[0],L[1]);speak(L[0]);
+    const t=document.createElement("div");t.className="task";t.id="task";t.innerHTML='<div class="h">دورك</div><div class="goal">'+esc(L[3])+'</div><div class="ans en" id="ans"'+(hard?" hidden":"")+">"+esc(L[2])+'</div><div class="row"><button class="btn mic pine wide" id="rMic"><svg><use href="#mic"/></svg>اتكلم</button><button class="ic" id="rSay" aria-label="اسمع الرد"><svg><use href="#spk"/></svg></button><button class="ic" id="rKb" aria-label="اكتب" style="font-weight:700;font-size:13px">Aa</button>'+(hard?'<button class="btn line" id="rShow">اظهر الرد</button>':"")+'</div><textarea class="say" id="rTa" rows="1" placeholder="Type your answer…" hidden></textarea><div class="heard" id="rH"></div>';
+    chat().appendChild(t);t.scrollIntoView({behavior:"smooth",block:"end"});
+    $("rSay").onclick=()=>{$("ans").hidden=false;speak(L[2])};if($("rShow"))$("rShow").onclick=()=>{$("ans").hidden=false};
+    $("rKb").onclick=()=>{$("rTa").hidden=!$("rTa").hidden;if(!$("rTa").hidden)$("rTa").focus()};
+    const done=alts=>{const g=grade(L[2],alts);scores.push(g.pct);S.att++;S.sum+=g.pct;bump();const me=document.createElement("div");me.className="bub me";me.innerHTML='<div class="en">'+esc(g.said||alts[0])+'</div><div class="tr">'+g.pct+"% · "+esc(verdict(g.pct))+"</div>";
+      const fb=document.createElement("div");fb.className="heard on";fb.innerHTML='<span class="lbl">الرد الصح:</span><div class="en" style="font-size:16px">'+g.html+"</div>";
+      $("task").remove();chat().appendChild(me);if(g.pct<85)chat().appendChild(fb);i++;setTimeout(step,g.pct<85?1600:700)};
+    $("rMic").onclick=e=>listen(e.currentTarget,txt=>{$("rH").classList.add("on");$("rH").innerHTML='<span class="lbl">بسمعك…</span><div class="en">'+esc(txt)+"</div>"},done);
+    $("rTa").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();const v=$("rTa").value.trim();if(v)done([v])}}};
+  const finish=()=>{const avg=Math.round(scores.reduce((a,b)=>a+b,0)/scores.length);S.rp[r.k]=Math.max(S.rp[r.k]||0,avg);dd().r++;save();head();
+    const d=document.createElement("div");d.className="card";d.style.textAlign="center";d.innerHTML='<div class="mute" style="font-size:13px;font-weight:700">نتيجة الموقف</div><div style="font-size:48px;font-weight:700;color:var(--pine);line-height:1.2">'+avg+'%</div><p style="margin:4px 0 12px">'+esc(verdict(avg))+'</p><div class="row"><button class="btn line wide" id="rBack">كل المواقف</button><button class="btn pine wide" id="rAgain">عيد الموقف</button></div>';chat().appendChild(d);d.scrollIntoView({behavior:"smooth"});
+    $("rBack").onclick=()=>{closeSheet();go("talk")};$("rAgain").onclick=restart};
+  const restart=()=>{stopRec();chat().innerHTML="";i=0;scores=[];step()};
+  step()}
+
+/* ================= WORDS ================= */
+let wMode="cards",wi=null;const GAP=[0,1,2,4,7,15];
+const mastered=()=>W.filter(w=>(S.box[w.id]||0)>=4).length;
+$("wMode").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;wMode=b.dataset.m;$("wMode").querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c===b));renderWords()};
+function pickW(){const t=dayIdx(),due=W.filter(w=>(S.due[w.id]||0)<=t),pool=(due.length?due:W).slice().sort((a,b)=>(S.box[a.id]||0)-(S.box[b.id]||0)),top=pool.slice(0,5);return top[Math.floor(Math.random()*top.length)]}
+function renderWords(){$("wNote").textContent=mastered()+" / "+W.length+" محفوظة";({cards:wCards,quiz:wQuiz,list:wList})[wMode]()}
+function wCards(){if(!wi)wi=pickW();const b=S.box[wi.id]||0;
+  $("wBody").innerHTML='<div class="flip" id="flip" role="button" tabindex="0" aria-label="اقلب البطاقة"><div class="fc"><div class="face front"><div class="en">'+esc(wi.en)+'</div><div style="opacity:.75;font-size:14px;margin-top:8px">اضغط عشان تشوف المعنى</div><div class="dots">'+[1,2,3,4].map(k=>'<i class="'+(b>=k?"f":"")+'"></i>').join("")+'</div></div><div class="face bk"><div class="ar">'+esc(wi.ar)+'</div><div class="en">'+esc(wi.ex)+'</div></div></div></div><div class="row" style="margin-top:14px"><button class="ic" id="wS" aria-label="اسمع"><svg><use href="#spk"/></svg></button><button class="ic mic" id="wM" aria-label="انطقها"><svg><use href="#mic"/></svg></button><button class="btn line wide" id="wA">مرة تانية</button><button class="btn pine wide" id="wK">عرفتها</button></div><div class="heard" id="wH"></div><p class="mute" style="font-size:13px">الكلمة اللي تعرفها بترجع بعد مدة أطول، واللي بتغلط فيها بترجع بسرعة. بتتحسب محفوظة بعد 4 مرات صح.</p>';
+  const f=()=>{$("flip").classList.toggle("open");if($("flip").classList.contains("open"))speak(wi.ex)};$("flip").onclick=f;$("flip").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}};
+  $("wS").onclick=()=>speak(wi.en);
+  $("wM").onclick=e=>listen(e.currentTarget,t=>{$("wH").classList.add("on");$("wH").innerHTML='<div class="en">'+esc(t)+"</div>"},alts=>{const g=grade(wi.en,alts);$("wH").classList.add("on");$("wH").innerHTML='<b class="badge '+cls(g.pct)+'" style="margin:0">'+g.pct+"%</b> "+esc(verdict(g.pct))});
+  const rate=ok=>{const nb=ok?Math.min(b+1,5):0;S.box[wi.id]=nb;S.due[wi.id]=dayIdx()+(ok?GAP[nb]:0);bump("w");const old=wi;wi=pickW();if(wi===old&&W.length>1)wi=pickW();if(ok&&nb===4)toast("كلمة جديدة محفوظة");renderWords()};
+  $("wK").onclick=()=>rate(true);$("wA").onclick=()=>rate(false)}
+function wQuiz(){const qs=shuf(W).slice(0,8);let i=0,ok=0;
+  const draw=()=>{if(i>=qs.length){S.quiz++;S.qok+=ok;save();$("wBody").innerHTML='<div class="card" style="text-align:center"><div style="font-size:50px;font-weight:700;color:var(--pine)">'+ok+"/"+qs.length+'</div><p>'+(ok>=7?"ممتاز!":ok>=5?"كويس جدًا":"راجع البطاقات وجرّب تاني")+'</p><button class="btn pine" id="qa" style="width:100%">اختبار جديد</button></div>';$("qa").onclick=wQuiz;return}
+    const q=qs[i],type=i%2,opts=shuf([q,...shuf(W.filter(x=>x!==q)).slice(0,3)]);
+    $("wBody").innerHTML='<div class="row" style="margin-bottom:12px"><div class="qbar"><i style="width:'+(i/qs.length*100)+'%"></i></div><span class="mute en">'+(i+1)+"/"+qs.length+'</span></div><div class="card" style="text-align:center">'+(type?'<div class="mute" style="font-size:13px;font-weight:700">اسمع واختار الكلمة</div><button class="btn pine" id="qp" style="margin-top:8px"><svg><use href="#spk"/></svg>اسمع</button>':'<div class="mute" style="font-size:13px;font-weight:700">معنى الكلمة دي إيه؟</div><div class="en" style="font-size:28px;font-weight:700;margin-top:4px">'+esc(q.en)+"</div>")+'</div><div class="opts">'+opts.map(o=>'<button class="opt'+(type?" en":"")+'" data-id="'+o.id+'">'+esc(type?o.en:o.ar)+"</button>").join("")+"</div>";
+    if(type){$("qp").onclick=()=>speak(q.en);setTimeout(()=>speak(q.en),250)}
+    let lock=false;$("wBody").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(lock)return;lock=true;const r=b.dataset.id===q.id;b.classList.add(r?"ok":"no");if(!r)$("wBody").querySelector('[data-id="'+q.id+'"]').classList.add("ok");if(r){ok++;bump("w")}if(!type)speak(q.en);setTimeout(()=>{i++;draw()},1200)})};
+  draw()}
+function wList(){$("wBody").innerHTML='<input type="text" id="wq" placeholder="دوّر على كلمة… / search" style="margin-bottom:10px"><div id="wl"></div>';
+  const draw=f=>{f=(f||"").toLowerCase();$("wl").innerHTML=W.filter(w=>!f||w.en.includes(f)||w.ar.includes(f)).map(w=>'<div class="ph" style="padding:12px"><div class="row between" style="flex-wrap:nowrap"><div><b class="en" style="font-size:17px">'+esc(w.en)+'</b> · <span>'+esc(w.ar)+'</span><div class="en mute" style="font-size:14px">'+esc(w.ex)+'</div></div><button class="ic" data-w="'+w.id+'" aria-label="اسمع"><svg><use href="#spk"/></svg></button></div></div>').join("")||'<p class="mute">مفيش نتايج.</p>';
+    $("wl").querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{const w=W.find(x=>x.id===b.dataset.w);speak(w.en+". "+w.ex)})};
+  $("wq").oninput=e=>draw(e.target.value);draw("")}
+
+/* ================= ME ================= */
+function fillVoices(){const s=$("sVoice");if(!s)return;s.innerHTML='<option value="">تلقائي (أفضل صوت)</option>'+VOICES.map(v=>'<option value="'+esc(v.name)+'"'+(v.name===S.voice?" selected":"")+">"+esc(v.name+" ("+v.lang+")")+"</option>").join("")}
+function renderMe(){const avg=S.att?Math.round(S.sum/S.att)+"%":"–",tot=Object.values(S.days).reduce((a,b)=>a+b,0),good=Object.values(S.best).filter(v=>v>=85).length;
+  $("stats").innerHTML=[[streak(),"يوم متتالي"],[tot,"تمرين"],[avg,"متوسط النطق"],[good+"/"+ALLP.length,"جملة متقنة"],[mastered()+"/"+W.length,"مصطلح محفوظ"],[Object.keys(S.rp).length+"/"+RP.length,"مواقف خلصتها"]].map(s=>'<div class="stat"><b>'+esc(s[0])+"</b><span>"+s[1]+"</span></div>").join("");
+  const ds=[];for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);ds.push(S.days[ymd(d)]||0)}const mx=Math.max(8,...ds);
+  $("days").innerHTML=ds.map(v=>'<div class="'+(v?"":"z")+'" style="height:'+(v?Math.max(8,v/mx*100):5)+'%"></div>').join("");
+  const weak=ALLP.filter(p=>S.best[p.id]!=null&&S.best[p.id]<85).sort((a,b)=>S.best[a.id]-S.best[b.id]).slice(0,6);
+  $("weak").innerHTML=weak.length?weak.map(p=>'<button class="hist" data-p="'+p.id+'" style="display:flex;justify-content:space-between;gap:10px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 0;font:inherit;color:inherit;text-align:start;cursor:pointer"><span class="en" style="flex:1">'+esc(p.en)+'</span><b class="badge '+cls(S.best[p.id])+'" style="margin:0">'+S.best[p.id]+"%</b></button>").join(""):'<p class="mute" style="margin:0">لسه مفيش. لما تتدرب على الجمل، اللي محتاجة مراجعة هتظهر هنا.</p>';
+  $("weak").querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{const p=ALLP.find(x=>x.id===b.dataset.p);openMod(MOD[p.m],p.id)});
+  $("sName").value=S.name;$("sRate").value=S.rate;$("rateV").textContent="×"+(+S.rate).toFixed(2);$("sTr").textContent=S.tr?"ظاهرة ✓":"مخفية";$("sTr").classList.toggle("on",S.tr);fillVoices()}
+$("sName").onchange=e=>{S.name=e.target.value.trim();save();toast("اتحفظ الاسم")};
+$("sRate").oninput=e=>{S.rate=+e.target.value;$("rateV").textContent="×"+S.rate.toFixed(2);save()};
+$("sRate").onchange=()=>speak("This is the new speaking speed.");
+$("sVoice").onchange=e=>{S.voice=e.target.value;save();speak("Hello! I will be your English voice.")};
+$("sTr").onclick=()=>{S.tr=!S.tr;save();renderMe()};
+$("micTest").onclick=e=>listen(e.currentTarget,t=>toast(t),alts=>openModal('<div class="h2">المايك شغال</div><p>سمعتك بتقول:</p><p class="en" style="font-size:19px;font-weight:600">'+esc(alts[0])+'</p><button class="btn pine" data-close style="width:100%">تمام</button>'));
+$("reset").onclick=()=>{openModal('<div class="h2">مسح كل التقدّم؟</div><p class="mute">هيتمسح كل النتايج والمصطلحات المحفوظة والأيام. مش هينفع ترجعها.</p><div class="row"><button class="btn line wide" data-close>إلغاء</button><button class="btn pine wide" id="doR">امسح</button></div>');$("doR").onclick=()=>{const n=S.name,r=S.rate,v=S.voice;S=FRESH();S.name=n;S.rate=r;S.voice=v;save();closeModal();head();renderMe();toast("اتمسح التقدّم")}};
+
+/* free practice: say any sentence, see what was heard */
+$("tabMic").onclick=()=>{openSheet("تدريب حر","قول أي جملة إنجليزي والبرنامج يكتب اللي سمعه",'<div class="card" style="text-align:center"><p class="mute" style="margin:0 0 12px">اضغط المايك وقول أي جملة من شغلك. لو اللي اتكتب هو اللي قصدته، يبقى نطقك واضح.</p><button class="btn mic pine" id="fMic" style="min-width:180px;min-height:64px;font-size:18px"><svg><use href="#mic"/></svg>اتكلم</button><div class="heard" id="fH" style="text-align:start"></div></div><div class="h2" style="font-size:16px">جرّب الجمل دي</div>'+shuf(ALLP).slice(0,4).map(p=>'<div class="ph" style="padding:12px"><div class="en" style="font-weight:600">'+esc(p.en)+'</div><div class="mute" style="font-size:14px">'+esc(p.ar)+"</div></div>").join(""));
+  $("fMic").onclick=e=>listen(e.currentTarget,t=>{$("fH").classList.add("on");$("fH").innerHTML='<div class="en" style="font-size:18px">'+esc(t)+"</div>"},alts=>{bump();$("fH").classList.add("on");$("fH").innerHTML='<span class="lbl">سمعتك بتقول:</span><div class="en" style="font-size:19px;font-weight:600">'+esc(alts[0])+'</div><button class="btn" id="fRep" style="margin-top:8px"><svg><use href="#spk"/></svg>اسمعها بالنطق الصح</button>';$("fRep").onclick=()=>speak(alts[0])})};
+
+/* ================= START ================= */
+function welcome(){openModal('<div style="text-align:center"><div class="mark" style="width:64px;height:64px;border-radius:18px;margin:0 auto 10px"><svg viewBox="0 0 24 24" fill="none" stroke="#2b1700" stroke-width="2.2" stroke-linecap="round" style="width:36px;height:36px"><path d="M3 17h2l3-9h9l2 5h2v4h-2"/><circle cx="8" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div><div class="h2" style="justify-content:center;font-size:22px;margin-bottom:2px"><span class="en">Sales English Pro</span></div><p class="mute" style="margin:0 0 4px">إنجليزي المبيعات والتوزيع والشحن</p><p style="margin:0 0 14px;font-size:13px">تطوير <b class="en">Mr. Moataz Elkady</b></p></div><label class="f" for="wName">اسمك</label><input type="text" id="wName" maxlength="30" placeholder="اكتب اسمك"><p class="mute" style="font-size:13.5px">البرنامج بيستخدم مايك التليفون مباشرة. أول ما تضغط زرار المايك، Chrome هيسألك تسمح بالمايك: اختار <b>سماح</b>.</p><button class="btn pine" id="wGo" style="width:100%">يلا نبدأ</button>');
+  $("wGo").onclick=()=>{S.name=$("wName").value.trim();S.started=1;save();closeModal();renderHome()}}
+head();let h0="";try{h0=location.hash.slice(1)}catch(e){}
+go(h0||"home");if(!S.started)welcome();
+}
+</script>
+</body>
+</html>
