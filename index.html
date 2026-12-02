@@ -214,7 +214,7 @@ nav .in{max-width:600px;margin:0 auto;display:grid;grid-template-columns:repeat(
       </div>
       <div class="h2">الأقسام <small id="modNote"></small></div>
       <div class="mods" id="mods"></div>
-      <p class="credit">برنامج احترافي من تطوير <b class="en">Mr. Moataz Elkady</b></p>
+      <p class="credit">برنامج احترافي من تطوير <b class="en">Mr. Moataz Elkady</b> · الإصدار 1.1</p>
     </div>
   </section>
 
@@ -245,10 +245,11 @@ nav .in{max-width:600px;margin:0 auto;display:grid;grid-template-columns:repeat(
         <label class="f" for="sName">اسمك</label><input type="text" id="sName" maxlength="30" placeholder="اكتب اسمك">
         <label class="f" for="sRate">سرعة الصوت <span class="mute" id="rateV"></span></label><input type="range" id="sRate" min="0.6" max="1.1" step="0.05">
         <label class="f" for="sVoice">الصوت الإنجليزي</label><select id="sVoice"></select>
+        <label class="f">مصدر الصوت</label><div class="row"><button class="chip" id="eAuto">صوت التليفون</button><button class="chip" id="eNet">صوت أونلاين (لو صوت التليفون مش شغال)</button></div><div class="row" style="margin-top:8px"><button class="btn line wide" id="ttsTest"><svg><use href="#spk"/></svg>اختبر الصوت</button></div>
         <label class="f">ترجمة النطق بالحروف العربية</label><div class="row"><button class="chip" id="sTr"></button></div>
         <div class="row" style="margin-top:14px"><button class="btn line wide" id="micTest"><svg><use href="#mic"/></svg>اختبر المايك</button><button class="btn line" id="reset">مسح التقدم</button></div>
       </div>
-      <p class="credit">Sales English Pro · الإصدار 1.0<br>تطوير <b class="en">Mr. Moataz Elkady</b> · التقدم محفوظ على هذا التليفون</p>
+      <p class="credit">Sales English Pro · الإصدار 1.1<br>تطوير <b class="en">Mr. Moataz Elkady</b> · التقدم محفوظ على هذا التليفون</p>
     </div>
   </section>
 </div>
@@ -403,9 +404,18 @@ function loadVoices(){try{VOICES=speechSynthesis.getVoices().filter(v=>/^en[-_]/
 try{speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
 loadVoices();
 function pickVoice(){if(!VOICES.length)return null;return VOICES.find(v=>v.name===S.voice)||VOICES.find(v=>/en[-_]US/i.test(v.lang)&&/Google|Natural|Enhanced|Premium|Samantha/i.test(v.name))||VOICES.find(v=>/en[-_](US|GB)/i.test(v.lang))||VOICES[0]}
-function speak(text,slow,onend){const ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance){toast("الصوت مش متاح على الجهاز ده");if(onend)onend();return}
-  let started=false;const go=()=>{try{const u=new SpeechSynthesisUtterance(text);const v=pickVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang="en-US";u.rate=slow?Math.max(.5,S.rate*.72):S.rate;u.volume=1;u.onstart=()=>{started=true};u.onend=u.onerror=()=>{started=true;if(onend)onend()};ss.speak(u);try{ss.resume()}catch(e){}
-    setTimeout(()=>{if(!started&&!ss.speaking){toast(IOS?"لو مفيش صوت: شيل التليفون من الوضع الصامت وعلّي الصوت":"مفيش صوت؟ علّي صوت الوسائط في التليفون")}},2200)}catch(e){toast("الصوت مش متاح على الجهاز ده");if(onend)onend()}};
+let AUD=null,TTSLOG=[];
+function netSpeak(text,slow,onend){/* fallback: online English voice as a normal audio file (works when the phone's speech engine is silent) */
+  try{if(AUD){AUD.pause()}const q=encodeURIComponent(text.slice(0,200));AUD=new Audio("https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&ttsspeed="+(slow?"0.3":"1")+"&q="+q);AUD.playbackRate=slow?0.85:1;
+    AUD.onended=()=>{onend&&onend()};AUD.onerror=()=>{TTSLOG.push("net:error");toast(IOS?"مفيش صوت: شيل التليفون من الوضع الصامت وعلّي الصوت":"مفيش صوت: علّي صوت الوسائط");onend&&onend()};
+    const p=AUD.play();if(p&&p.catch)p.catch(e=>{TTSLOG.push("net:"+e.name);toast("اضغط زرار الاستماع تاني");onend&&onend()})}catch(e){TTSLOG.push("net:"+e.message);onend&&onend()}}
+function speak(text,slow,onend){const ss=window.speechSynthesis;
+  if(S.engine==="net"||!ss||!window.SpeechSynthesisUtterance){netSpeak(text,slow,onend);return}
+  let started=false,done=false;const fin=()=>{if(!done){done=true;onend&&onend()}};
+  const go=()=>{try{const u=new SpeechSynthesisUtterance(text);u.lang="en-US";const v=S.voice?VOICES.find(x=>x.name===S.voice):(IOS?null:pickVoice());if(v){u.voice=v;u.lang=v.lang}
+    u.rate=slow?Math.max(.5,S.rate*.72):S.rate;u.volume=1;u.onstart=()=>{started=true;TTSLOG.push("ok")};u.onend=fin;u.onerror=e=>{TTSLOG.push("tts:"+(e.error||"err"));if(!started){netSpeak(text,slow,fin)}else fin()};
+    ss.speak(u);try{ss.resume()}catch(e){}
+    setTimeout(()=>{if(!started&&!done){TTSLOG.push("tts:silent");try{ss.cancel()}catch(e){}netSpeak(text,slow,fin)}},1300)}catch(e){TTSLOG.push("tts:"+e.message);netSpeak(text,slow,onend)}};
   if(ss.speaking||ss.pending){ss.cancel();setTimeout(go,150)}else go()}
 
 /* ================= PHONE MIC (Web Speech API) ================= */
@@ -547,12 +557,16 @@ function renderMe(){const avg=S.att?Math.round(S.sum/S.att)+"%":"–",tot=Object
   const weak=ALLP.filter(p=>S.best[p.id]!=null&&S.best[p.id]<85).sort((a,b)=>S.best[a.id]-S.best[b.id]).slice(0,6);
   $("weak").innerHTML=weak.length?weak.map(p=>'<button class="hist" data-p="'+p.id+'" style="display:flex;justify-content:space-between;gap:10px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 0;font:inherit;color:inherit;text-align:start;cursor:pointer"><span class="en" style="flex:1">'+esc(p.en)+'</span><b class="badge '+cls(S.best[p.id])+'" style="margin:0">'+S.best[p.id]+"%</b></button>").join(""):'<p class="mute" style="margin:0">لسه مفيش. لما تتدرب على الجمل، اللي محتاجة مراجعة هتظهر هنا.</p>';
   $("weak").querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{const p=ALLP.find(x=>x.id===b.dataset.p);openMod(MOD[p.m],p.id)});
-  $("sName").value=S.name;$("sRate").value=S.rate;$("rateV").textContent="×"+(+S.rate).toFixed(2);$("sTr").textContent=S.tr?"ظاهرة ✓":"مخفية";$("sTr").classList.toggle("on",S.tr);fillVoices()}
+  $("sName").value=S.name;$("sRate").value=S.rate;$("rateV").textContent="×"+(+S.rate).toFixed(2);$("sTr").textContent=S.tr?"ظاهرة ✓":"مخفية";engUI();$("sTr").classList.toggle("on",S.tr);fillVoices()}
 $("sName").onchange=e=>{S.name=e.target.value.trim();save();toast("اتحفظ الاسم")};
 $("sRate").oninput=e=>{S.rate=+e.target.value;$("rateV").textContent="×"+S.rate.toFixed(2);save()};
 $("sRate").onchange=()=>speak("This is the new speaking speed.");
 $("sVoice").onchange=e=>{S.voice=e.target.value;save();speak("Hello! I will be your English voice.")};
 $("sTr").onclick=()=>{S.tr=!S.tr;save();renderMe()};
+function engUI(){$("eAuto").classList.toggle("on",S.engine!=="net");$("eNet").classList.toggle("on",S.engine==="net")}
+$("eAuto").onclick=()=>{S.engine="";save();engUI();speak("This is your phone voice.")};
+$("eNet").onclick=()=>{S.engine="net";save();engUI();speak("This is the online voice.")};
+$("ttsTest").onclick=()=>{TTSLOG=[];speak("Hello! Can you hear me clearly?");setTimeout(()=>openModal('<div class="h2">نتيجة اختبار الصوت</div><p>لو سمعت الجملة يبقى الصوت شغال تمام.</p><p class="mute en" style="font-size:13px">engine: '+(S.engine||"auto")+' · voices: '+VOICES.length+' · '+esc(TTSLOG.join(", ")||"-")+'</p><p class="mute" style="font-size:14px">لو ما سمعتش حاجة: شيل التليفون من الوضع الصامت، علّي الصوت، واختار «صوت أونلاين».</p><button class="btn pine" data-close style="width:100%">تمام</button>'),3500)};
 $("micTest").onclick=e=>listen(e.currentTarget,t=>toast(t),alts=>openModal('<div class="h2">المايك شغال</div><p>سمعتك بتقول:</p><p class="en" style="font-size:19px;font-weight:600">'+esc(alts[0])+'</p><button class="btn pine" data-close style="width:100%">تمام</button>'));
 $("reset").onclick=()=>{openModal('<div class="h2">مسح كل التقدّم؟</div><p class="mute">هيتمسح كل النتايج والمصطلحات المحفوظة والأيام. مش هينفع ترجعها.</p><div class="row"><button class="btn line wide" data-close>إلغاء</button><button class="btn pine wide" id="doR">امسح</button></div>');$("doR").onclick=()=>{const n=S.name,r=S.rate,v=S.voice;S=FRESH();S.name=n;S.rate=r;S.voice=v;save();closeModal();head();renderMe();toast("اتمسح التقدّم")}};
 
