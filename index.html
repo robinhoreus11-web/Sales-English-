@@ -397,17 +397,20 @@ function closeModal(){$("modal").classList.remove("on")}
 $("modal").onclick=e=>{if(e.target===$("modal"))closeModal()};
 
 /* ================= VOICE OUT ================= */
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 let VOICES=[];
 function loadVoices(){try{VOICES=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang));fillVoices()}catch(e){}}
 try{speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
 loadVoices();
 function pickVoice(){if(!VOICES.length)return null;return VOICES.find(v=>v.name===S.voice)||VOICES.find(v=>/en[-_]US/i.test(v.lang)&&/Google|Natural|Enhanced|Premium|Samantha/i.test(v.name))||VOICES.find(v=>/en[-_](US|GB)/i.test(v.lang))||VOICES[0]}
-function speak(text,slow,onend){try{const u=new SpeechSynthesisUtterance(text);u.lang="en-US";const v=pickVoice();if(v){u.voice=v;u.lang=v.lang}u.rate=slow?Math.max(.5,S.rate*.72):S.rate;if(onend)u.onend=u.onerror=onend;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast("الصوت مش متاح على الجهاز ده");if(onend)onend()}}
+function speak(text,slow,onend){const ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance){toast("الصوت مش متاح على الجهاز ده");if(onend)onend();return}
+  let started=false;const go=()=>{try{const u=new SpeechSynthesisUtterance(text);const v=pickVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang="en-US";u.rate=slow?Math.max(.5,S.rate*.72):S.rate;u.volume=1;u.onstart=()=>{started=true};u.onend=u.onerror=()=>{started=true;if(onend)onend()};ss.speak(u);try{ss.resume()}catch(e){}
+    setTimeout(()=>{if(!started&&!ss.speaking){toast(IOS?"لو مفيش صوت: شيل التليفون من الوضع الصامت وعلّي الصوت":"مفيش صوت؟ علّي صوت الوسائط في التليفون")}},2200)}catch(e){toast("الصوت مش متاح على الجهاز ده");if(onend)onend()}};
+  if(ss.speaking||ss.pending){ss.cancel();setTimeout(go,150)}else go()}
 
 /* ================= PHONE MIC (Web Speech API) ================= */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 let rec=null,recBtn=null;
-const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
 function micHelp(kind){if(kind==="nosr"&&IOS)kind="ios";const map={
  ios:"<p>على الآيفون، المعاينة اللي جوّه التطبيقات (Claude أو واتساب) ما بتسمحش للصفحة تفتح المايك.</p><ol class='steps'><li>البرنامج معمول أساسًا للأندرويد على <b>Chrome</b>، وهناك المايك بيشتغل مباشرة.</li><li>على الآيفون: اضغط <b>Aa</b> واكتب الجملة، أو استخدم زرار المايك اللي في الكيبورد عشان تملي الجملة، وبعدين اضغط Enter عشان تتقيّم.</li></ol>",
  nosr:"<p>المتصفح ده ما بيدعمش التعرّف على الصوت.</p><ol class='steps'><li>افتح الملف في <b>Google Chrome</b>.</li><li>لو اتفتح من واتساب في متصفح تاني: اضغط ⋮ ثم <b>فتح في Chrome</b>.</li></ol>",
